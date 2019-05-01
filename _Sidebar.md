@@ -16,7 +16,7 @@
 * [Building the Circuit](building-the-circuit)
 
 ### Customizing the code
-* [How the code works](how-the-code-works)
+* [How the Code Works](how-the-code-works)
 * [Contributing to the project](contributing-to-the-project)
 * [Wish List](Wish-List)
 
