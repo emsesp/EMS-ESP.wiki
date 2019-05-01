@@ -10,7 +10,7 @@
 
 ### The EMS protocol
 * [How the EMS bus works](How-the-EMS-bus-works)
-* [Deciphering EMS+](Deciphering-EMS+)
+* [Deciphering EMS Plus/EMS 2.0](Deciphering-EMS-Plus)
 
 ### The Circuit
 * [Building the Circuit](building-the-circuit)
