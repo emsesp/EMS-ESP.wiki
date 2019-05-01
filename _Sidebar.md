@@ -10,4 +10,5 @@
 * [Deciphering EMS+](Deciphering-EMS+)
 
 ### Integrations
+* [MQTT](MQTT)
 * [Home Assistant](home-assistant)
