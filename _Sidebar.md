@@ -5,5 +5,5 @@
 * Building the Firmware(Building the Firmware)
 * [Troubleshooting](Troubleshooting)
 
-### Deciphering the EMS+ protocol
-* [EMS+](EMS+)
+### The EMS protocol
+* Deciphering [EMS+](EMS+)
