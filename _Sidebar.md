@@ -17,7 +17,7 @@
 
 ### Customizing the code
 * [How the Code Works](how-the-code-works)
-* [Contributing to the project](contributing-to-the-project)
+* [Contributing to the Project](contributing-to-the-project)
 * [Wish List](Wish-List)
 
 ### Integrations
