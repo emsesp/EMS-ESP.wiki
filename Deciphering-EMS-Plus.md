@@ -50,7 +50,7 @@ broadcast messages (where de = 00):
                                          telegram: 10 00 FF 00 01A5   80 00 01 30 28 00 30 28 01 54 03 03 01 01 54 02 A8 00 00 11 01 03 FF FF 00 (RC310)
                                          telegram: 10 00 FF 00 01A5   00 D7 21 00 00 00 00 30 01 84 01 01 03 01 84 01 F1 00 00 11 01 00 08 63 00 (RC1010)
                                                                                                                                                                                         
-(00:23:35.979)	SM	->	0x09,	           telegram: 30	09 FF 00 0001  (this doesn't look correct)
+(00:23:35.979) SM -> 0x09,               telegram: 30 09 FF 00 0001  (this doesn't look correct)
 
                                          
 
