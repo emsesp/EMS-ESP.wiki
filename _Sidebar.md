@@ -8,3 +8,6 @@
 ### The EMS protocol
 * [How the EMS bus works](How-the-EMS-bus-works)
 * [Deciphering EMS+](Deciphering-EMS+)
+
+### Integrations
+* [Home Assistant](home-assistant)
