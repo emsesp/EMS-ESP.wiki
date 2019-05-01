@@ -9,3 +9,11 @@ The code and circuit have been tested with a few ESP8266 development boards such
 ## Supported external temperature sensors
 
 The code supports auto-detection of Dallas type temperature sensors. The default gpio pin used on the ESP8266 is D5 but this can be configured in the setting menu (`set dallas_gpio`). The Dallas chips DS1822, DS18S20, DS18B20, DS1825 are supported including their parasite varieties.
+
+### Which thermostats are supported?
+
+I am still working on adding more support to known thermostats. Any contributions here are welcome. The know types are listed in `ems_devices.h` and include
+
+- RC10, RC20 and RC30 are fully supported
+- RC35 with support for the 1st heating circuit (HC1)
+- TC100/TC200/Easy but only with support for *reading* the temperature values. There seems to be no way to set settings using EMS bus messages that I know of. One option is to send XMPP messages but a special server is needed and out of scope for this project.
