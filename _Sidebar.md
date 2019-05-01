@@ -11,7 +11,7 @@
 ### The EMS protocol
 * [How the EMS bus works](How-the-EMS-bus-works)
 * [Deciphering EMS+](Deciphering-EMS-Plus)
-* [EMS+ SM100 Solar Module)(SM100)
+* [EMS+ SM100 Solar Module](SM100)
 
 ### The Circuit
 * [Building the Circuit](building-the-circuit)
