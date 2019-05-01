@@ -23,6 +23,20 @@
 17.  If all is well and there is traffic on the EMS bus the onboard LED will stop blinking and be permanently on. If this is annoying you can disable with `set led off`. To see the EMS messages type `set log v` for verbose logging.
 18.  And all is not well, check the wiring, make sure serial is off and look at the telnet session for errors. If in doubt, wipe the ESP with `pio run -t erase` and start again with step #3
 
+### Powering The EMS Circuit
+
+The EMS circuit will work with both 3.3V and 5V. It's easiest though to power directly from the ESP8266's 3V3 line and run a steady 5V into the microcontroller. Powering the ESP8266 microcontroller can be either:
+
+- via the USB if your dev board has one
+- using an external 5V power supply into the 5V vin on the board
+- powering from the 3.5mm service jack (stereo jack) on the boiler. This will give you 8V so you need a buck converter (like a [Pololu D24C22F5](https://www.pololu.com/product/2858)) to step this down to 5V to provide enough power to the ESP8266 (250mA at least)
+- powering direct from the EMS line, which is 15V DC and using a buck converter as described above.
+
+| With Power Circuit                              |
+| ------------------------------------------ |
+| ![Power circuit](https://github.com/proddy/EMS-ESP/raw/master/doc/schematics/Schematic_EMS-ESP-supercap.png) |
+
+
 ## Monitoring The Output
 
 Use the telnet client to inform you of all activity and errors real-time. This is an example of the telnet output:
