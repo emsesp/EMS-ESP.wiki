@@ -10,6 +10,10 @@
 * [How the EMS bus works](How-the-EMS-bus-works)
 * [Deciphering EMS+](Deciphering-EMS+)
 
+### The Circuit
+* [Building the circuit](building-the-circuit)
+
+
 ### Integrations
 * [MQTT](MQTT)
 * [Home Assistant](home-assistant)
