@@ -4,6 +4,7 @@
 ### Getting started
 * [Building the Firmware](Building-the-Firmware)
 * [Assembly, Configuration and Running](Assembly,-Configuration-and-Running)
+* [Running and Monitoring](Running-and-monitoring)
 * [Supported Hardware](supported-hardware)
 * [Troubleshooting](Troubleshooting)
 
