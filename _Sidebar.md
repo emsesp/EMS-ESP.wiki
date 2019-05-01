@@ -7,4 +7,4 @@
 
 ### The EMS protocol
 * [How the EMS bus works](How-the-EMS-bus-works)
-* [Deciphering EMS+](EMS+)
+* [Deciphering EMS+](Deciphering-EMS+)
