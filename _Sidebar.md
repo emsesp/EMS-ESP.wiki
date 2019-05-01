@@ -3,7 +3,7 @@
 
 ### Getting started
 * [Building the Firmware](Building-the-Firmware)
-* [Assembly, Configuration and Running](running)
+* [Assembly, Configuration and Running](Assembly,-Configuration-and-Running)
 * [Supported Hardware](supported-hardware)
 * [Troubleshooting](Troubleshooting)
 
