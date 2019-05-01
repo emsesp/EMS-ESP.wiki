@@ -1,7 +1,6 @@
-A collection of findings to figure out how the newer EMS+ / EMS 2.0 protocol works.
+This page is a collection of findings to figure out how the newer EMS+ / EMS 2.0 protocol works.
 
-This is still not 100% functional.
-
+This is still not 100% functional in the code as there are differences between EMS devices (e.g. Junkers vs K200 gateway and traditional RC thermostats).
 
 ***
 
