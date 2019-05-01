@@ -6,5 +6,5 @@
 * [Troubleshooting](Troubleshooting)
 
 ### The EMS protocol
-* [How the EMS bus works](EMS)
+* [How the EMS bus works](How-the-EMS-bus-works)
 * [Deciphering EMS+](EMS+)
