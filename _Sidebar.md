@@ -12,7 +12,7 @@
 * [Deciphering EMS+](Deciphering-EMS+)
 
 ### The Circuit
-* [Building the circuit](building-the-circuit)
+* [Building the Circuit](building-the-circuit)
 
 
 ### Integrations
