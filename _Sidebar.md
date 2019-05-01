@@ -14,6 +14,8 @@
 ### The Circuit
 * [Building the Circuit](building-the-circuit)
 
+### Customizing the code
+* [How the code works](how-the-code-works)
 
 ### Integrations
 * [MQTT](MQTT)
