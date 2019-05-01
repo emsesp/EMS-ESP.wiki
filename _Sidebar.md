@@ -23,3 +23,4 @@
 ### Integrations
 * [MQTT](MQTT)
 * [Home Assistant](home-assistant)
+* [Domoticz](domoticz)
