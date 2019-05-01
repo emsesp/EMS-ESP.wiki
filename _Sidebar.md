@@ -3,6 +3,7 @@
 
 ### Getting started
 * [Building the Firmware](Building-the-Firmware)
+* [Adding the EMS decoder circuit](ems-circuit)
 * [Troubleshooting](Troubleshooting)
 
 ### The EMS protocol
