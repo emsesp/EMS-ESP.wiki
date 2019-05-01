@@ -17,6 +17,7 @@
 ### Customizing the code
 * [How the code works](how-the-code-works)
 * [Contributing to the project](contributing-to-the-project)
+* [Wish List](Wish-List)
 
 ### Integrations
 * [MQTT](MQTT)
