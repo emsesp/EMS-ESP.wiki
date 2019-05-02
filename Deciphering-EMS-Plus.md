@@ -23,10 +23,10 @@ if 3rd byte = FF
 (00:02:24.523) Gateway -> Thermostat,    telegram: 48 10 FF 00 01B9   FF (write 1 byte, type 01B9, value FF)
 
 (00:05:58.090) Gateway -> Thermostat,    telegram: 48 90 FF 25 0101      (read byte 25 from 0101?)
-(00:05:58.116) Thermostat -> Gateway,    telegram: 10 48 FF 25 01A8      (why no data??)
+(00:05:58.116) Thermostat -> Gateway,    telegram: 10 48 FF 25 01A8      (why no data. an acknowledgement?)
 
-(00:06:25.666) Gateway -> Thermostat,    telegram: 48 90 FF 1B 0201   A8 (offset cannot be 1B!) 
-(00:06:25.693) Thermostat -> Gateway,    telegram: 10 48 FF 1B 01A8      (why no data??)
+(00:06:25.666) Gateway -> Thermostat,    telegram: 48 90 FF 1B 0201   A8 (why does a read have a value?)
+(00:06:25.693) Thermostat -> Gateway,    telegram: 10 48 FF 1B 01A8      (why no data. an acknowledgement?)
 
                                          telegram: 09 B0 FF 00 FF00   01 (type FF00?)
                                          
