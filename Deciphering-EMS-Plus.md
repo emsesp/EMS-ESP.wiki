@@ -60,7 +60,7 @@ if 3rd byte = F9 or F7
 
 (02:52:18.527) Thermostat -> Gateway,    telegram: 10 48 F9 00    FF 016C 08   4F 00 00 00 02 00 00 00 02 00 03 00 03 00 03 00 02 (data, type 016C)
 
-(02:52:19.436) Gateway -> Thermostat,    telegram: 48 90 F9 00 11 FF 016D 08   (read 17 bytes, type 016D or 6D08)
+(02:52:19.436) Gateway -> Thermostat,    telegram: 48 90 F9 00 11 FF 016D 08   (read 17 bytes, type 016D)
 (02:52:19.503) Thermostat -> Gateway,    telegram: 10 48 F9 00    FF 016D 08   4F 00 00 00 02 00 00 00 02 00 03 00 03 00 03 00 02
 
 (00:05:55.767) Gateway -> Thermostat,    telegram: 48 90 F9 00 11 FF 019E 00   (read 17 bytes, type 019E)
