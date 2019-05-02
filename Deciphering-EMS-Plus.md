@@ -33,7 +33,7 @@ if 3rd byte = FF
                                                                        
 broadcast messages (where de = 00):
 
-                                                   sr 00 FF ?? TYPE   DATA
+                                                   sr 00 FF of TYPE   DATA
                                                    -- -- -- -- ----   ----------------------------------------------------------------------------------
 
 (04:22:17.123) Thermostat -> all,        telegram: 10 00 FF 00 01B9   FF
