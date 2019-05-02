@@ -15,7 +15,7 @@ Acknowledgments and kudos to the following people who have open-sourced their pr
 
  **susisstrolch** - One of the first working versions of the EMS bridge circuit I found designed for specifically for the ESP8266. I borrowed Juergen's [schematic](https://github.com/susisstrolch/EMS-ESP12) and parts of his code ideas for reading telegrams.
 
- **bbqkees** - Kees built a working [circuit](https://shop.hotgoodies.nl/ems/) and his SMD board is available for purchase on his website.
+ **bbqkees** - Kees built a small SMD commercial grade circuit board which is available for purchase on his [website](https://shop.hotgoodies.nl/ems/).
 
  **EMS Wiki** - A comprehensive [reference](https://emswiki.thefischer.net/doku.php?id=wiki:ems:telegramme) (in German) for the EMS bus which is a little outdated, not always 100% accurate and sadly no longer maintained.
 
