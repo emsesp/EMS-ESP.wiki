@@ -1,5 +1,6 @@
-The Monitor telegram is on type IDs
+### The Monitor telegram 
 
+Monitor telegram is on these Ids depending heating circuit
 ```
 01A5 --> HC1
 01A6 --> HC2
@@ -34,3 +35,36 @@ The data starts at the 7th byte straight after the typeID of `x01A5`.
 | C | | 1 byte |
 | D | | 2 bytes |
 | F | Return Temp | 2 bytes, *10 |   
+
+
+### Telegram Type 01B9
+
+this telegram type is done for managing the Heating mode 
+
+```
+AUTO Mode, setting temporary temp to 21.5(0x2B)
+(03:43:45.965) Gateway -> Thermostat, type 0x01B9 telegram: 48 10 FF 08 01 B9 2B (CRC=FA)
+(03:43:46.445) Thermostat -> all, type 0x01B9 telegram: 10 00 FF 08 01 B9 2B (CRC=17)
+
+SET to Manual mode ( manual temp is 20.5 (0x29) )
+(03:49:44.575) Gateway -> Thermostat, type 0x01B9 telegram: 48 10 FF 00 01 B9 00 (CRC=91)
+(03:49:45.825) Thermostat -> all, type 0x01A5 telegram: 10 00 FF 0A 01 A5 02 (CRC=16)
+(03:49:51.726) Thermostat -> all, type 0x01A5 telegram: 10 00 FF 03 01 A5 29 (CRC=75)
+<--- RCPLUSStatusMessage(0x1A5) received
+ (03:49:51.918) Thermostat -> all, type 0x01A5 telegram: 10 00 FF 06 01 A5 29 (CRC=5D)
+<--- RCPLUSStatusMessage(0x1A5) received
+
+```
+offset 
+
+00 | Operation mode | 1 byte | (Auto --> FF, Manual --> 00)
+01 | Comfort1 Level | 1 byte, *2 |
+02 | Comfort2 Level | 1 byte, *2 |
+03 | Comfort3 Level | 1 byte, *2 |
+04 | Eco Level  | 1 byte, *2 |
+05                                            
+06                                            
+07                                            
+08 | Temporary Setpoint  | 1 byte, *2 |
+09                                            
+0A | Manual Setpoint  | 1 byte, *2 |
