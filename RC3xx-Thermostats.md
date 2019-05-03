@@ -9,8 +9,10 @@ The data starts at the 7th byte straight after the typeID of `x01A5`.
 
 | data position (0..n) in decimal | description | format | notes | 
 | -------- | ------ | ----------- | ----- |
-| 0 + 1 | current room temperature | short, multiplied by 10 |
-| 2 | set point temperature | byte, multiplied by 2 |
+| 0 + 1 | current room temperature | short, *10 |
+| 2 | room night set point temperature | byte, *2 | to check! |
+| 3 | set point temperature | byte, *2 |
+| 4 | boiler set temp | byte, *2 | to check! |
 | 8 | night or day mode | byte, 1st bit | 1=night, 0=day |
 
 
