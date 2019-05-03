@@ -8,8 +8,6 @@ Monitor telegram is on these Ids depending heating circuit
 01A8 --> HC4
 ```
 
-for example:
-
 ```
 10 00 FF 00 01 A5 00 D7 21 00 00 00 00 30 01 84 01 01 03 01 84 01 F1 00 00 11 01 00 08 63 00
    data block --> 00 01 02 03 04 06 07 08 09 0A...
@@ -19,6 +17,8 @@ for example:
 ```
 
 The data starts at the 7th byte straight after the typeID of `x01A5`.
+
+# Telegram Type 01A5
 
 | data position (0..n) in decimal | description | format | notes | 
 | - | - | - | - |
@@ -37,7 +37,7 @@ The data starts at the 7th byte straight after the typeID of `x01A5`.
 | F | Return Temp | 2 bytes, *10 |  | 
 
 
-### Telegram Type 01B9
+# Telegram Type 01B9
 
 this telegram type is done for managing the Heating mode 
 
