@@ -27,6 +27,6 @@ The data starts at the 7th byte straight after the typeID of `x01A5`.
 | 4 | boiler set temp | 1 byte, *2 | to check! |
 | 6 | reference set point | 1 byte, *2 | same as #2 |
 | 7 | next setpoint | 1 byte, *2 | note, only when in auto mode |
-| 8 | night or day mode | 1 byte, 1st bit | 1=night, 0=day |
-
+| 8 | night or day mode | 1 byte, 1st bit | 1=night, 0=day TO Be checked|
+| 8 | remaining time to next setpoint | 2 bytes | remaining time in minutes. triggered every 5" by RC300|
 
