@@ -1,4 +1,13 @@
-The Monitor telegram is on type ID **x01A5**, for example:
+The Monitor telegram is on type IDs
+
+```
+01A5 --> HC1
+01A6 --> HC2
+01A7 --> HC3
+01A8 --> HC4
+```
+
+for example:
 
 ```
 10 00 FF 00 01 A5 00 D7 21 00 00 00 00 30 01 84 01 01 03 01 84 01 F1 00 00 11 01 00 08 63 00
