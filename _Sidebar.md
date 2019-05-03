@@ -11,7 +11,7 @@
 ### The EMS protocol
 * [How the EMS bus works](How-the-EMS-bus-works)
 * [Deciphering EMS+](Deciphering-EMS-Plus)
-* [EMS+ RC300/RC310 Thermostat](RC3xx-Thermostats)
+* [EMS+ RC3x0/RC1010 Thermostat](RC3xx-Thermostats)
 * [EMS+ SM100 Solar Module](SM100)
 
 ### The Circuit
