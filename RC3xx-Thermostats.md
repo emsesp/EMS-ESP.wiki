@@ -1,6 +1,6 @@
 ### The Monitor telegram 
 
-Monitor telegram is on these Ids depending heating circuit
+Monitor telegram is on these Ids for the following heating circuits:
 ```
 01A5 --> HC1
 01A6 --> HC2
