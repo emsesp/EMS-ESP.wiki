@@ -30,11 +30,11 @@ The data starts at the 7th byte straight after the typeID of `x01A5`.
 | 7 | next setpoint | 1 byte, *2 | note, only when in auto mode |
 | 8 | night or day mode | 1 byte, 1st bit | 1=night, 0=day TO Be checked|
 | 8 | remaining time to next setpoint | 2 bytes | remaining time in minutes. triggered every 5" by RC300|
-| A | | 1 byte|
+| A | | 1 byte| |
 | B | temperature Level | 1 byte  | eco : 1, comfort1 : 2, comfort2 : 3, comfort3 : 4 |
 | C | | 1 byte |
 | D | | 2 bytes |
-| F | Return Temp | 2 bytes, *10 |   
+| F | Return Temp | 2 bytes, *10 |  | 
 
 
 ### Telegram Type 01B9
@@ -57,14 +57,16 @@ SET to Manual mode ( manual temp is 20.5 (0x29) )
 ```
 offset 
 
-00 | Operation mode | 1 byte | (Auto --> FF, Manual --> 00)
-01 | Comfort1 Level | 1 byte, *2 |
-02 | Comfort2 Level | 1 byte, *2 |
-03 | Comfort3 Level | 1 byte, *2 |
-04 | Eco Level  | 1 byte, *2 |
-05                                            
-06                                            
-07                                            
-08 | Temporary Setpoint  | 1 byte, *2 |
-09                                            
-0A | Manual Setpoint  | 1 byte, *2 |
+| data position (0..n) in decimal | description | format | notes | 
+| - | - | - | - |
+00 | Operation mode | 1 byte | (Auto --> FF, Manual --> 00) |
+01 | Comfort1 Level | 1 byte, *2 |  |
+02 | Comfort2 Level | 1 byte, *2 |  |
+03 | Comfort3 Level | 1 byte, *2 |  |
+04 | Eco Level  | 1 byte, *2 |  |
+05 |  |  |  |                                         
+06 |  |  |  |                                          
+07 |  |  |  |                                           
+08 | Temporary Setpoint  | 1 byte, *2 |  |
+09 |  |  |  |                                           
+0A | Manual Setpoint  | 1 byte, *2 |  |
