@@ -39,7 +39,7 @@ The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0
 
 # Telegram Type 01B9
 
-this telegram type is done for managing the Heating mode 
+This telegram type is for managing the Heating mode 
 
 ```
 AUTO Mode, setting temporary temp to 21.5(0x2B)
@@ -55,18 +55,17 @@ SET to Manual mode ( manual temp is 20.5 (0x29) )
 <--- RCPLUSStatusMessage(0x1A5) received
 
 ```
-offset 
 
 | data position (0..n) in decimal | description | format | notes | 
 | - | - | - | - |
-0 | Operation mode | 1 byte | (Auto --> FF, Manual --> 00) |
-1 | Comfort1 Level | 1 byte, *2 |  |
-2 | Comfort2 Level | 1 byte, *2 |  |
-3 | Comfort3 Level | 1 byte, *2 |  |
-4 | Eco Level  | 1 byte, *2 |  |
+0 | operation mode | 1 byte | (Auto=xFF, Manual=x00) |
+1 | comfort1 level | 1 byte, *2 |  |
+2 | comfort2 level | 1 byte, *2 |  |
+3 | comfort3 level | 1 byte, *2 |  |
+4 | eco level  | 1 byte, *2 |  |
 5 |  |  |  |                                         
 6 |  |  |  |                                          
 7 |  |  |  |                                           
-8 | Temporary Setpoint  | 1 byte, *2 |  |
+8 | temporary setpoint temperature  | 1 byte, *2 |  |
 9 |  |  |  |                                           
-10 | Manual Setpoint  | 1 byte, *2 |  |
+10 | manual setpoint temperature  | 1 byte, *2 |  |
