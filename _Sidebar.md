@@ -10,6 +10,7 @@
 
 ### The EMS protocol
 * [How the EMS bus works](How-the-EMS-bus-works)
+* [EMS Telegram Types](https://github.com/proddy/EMS-ESP/wiki/EMS-:-Telegram-Types)
 * [Deciphering EMS+](Deciphering-EMS-Plus)
 * [EMS+ RC3x0/RC1010 Thermostats](RC3xx-Thermostats)
 * [EMS+ SM100 Solar Module](SM100)
