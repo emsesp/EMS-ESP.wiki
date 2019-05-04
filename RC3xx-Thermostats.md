@@ -58,14 +58,41 @@ SET to Manual mode ( manual temp is 20.5 (0x29) )
 
 | data position (0..n) in decimal | description | format | notes | 
 | - | - | - | - |
-0 | operation mode | 1 byte | (Auto=xFF, Manual=x00) |
-1 | comfort1 level | 1 byte, *2 |  |
-2 | comfort2 level | 1 byte, *2 |  |
-3 | comfort3 level | 1 byte, *2 |  |
-4 | eco level  | 1 byte, *2 |  |
-5 |  |  |  |                                         
-6 |  |  |  |                                          
-7 |  |  |  |                                           
-8 | temporary setpoint temperature  | 1 byte, *2 |  |
-9 |  |  |  |                                           
-10 | manual setpoint temperature  | 1 byte, *2 |  |
+| 0 | operation mode | 1 byte | (Auto=xFF, Manual=x00) |
+| 1 | comfort1 level | 1 byte, *2 |  |
+| 2 | comfort2 level | 1 byte, *2 |  |
+| 3 | comfort3 level | 1 byte, *2 |  |
+| 4 | eco level  | 1 byte, *2 |  |
+| 5 |  |  |  |                                         
+| 6 |  |  |  |                                          
+| 7 |  |  |  |                                           
+| 8 | temporary setpoint temperature  | 1 byte, *2 |  |
+| 9 |  |  |  |                                           
+| 10 | manual setpoint temperature  | 1 byte, *2 |  |
+
+
+# Telegram Type 01AF 
+
+Summer - Winter Mode 
+
+change the mode 
+```send 0B 10 FF 00 AF 07 02```
+
+query the mode 
+```send 0B 90 FF 00 AF 07 01``` 
+
+1 Byte value.
+
+|Byte value | Meaning | 
+| - | - |
+| 00 | Off |
+| 01 | Automatic |
+| 02 | Forced |
+
+Data log example :
+```
+Thermostat -> all, type 0x01AF telegram: 10 00 FF 07 01 AF 00 (Off)
+Thermostat -> all, type 0x01AF telegram: 10 00 FF 07 01 AF 01 (Automatic)
+Thermostat -> all, type 0x01AF telegram: 10 00 FF 07 01 AF 02 (Forced)
+```
+
