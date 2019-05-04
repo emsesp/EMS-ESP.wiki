@@ -32,8 +32,8 @@ The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0
 | 8 | remaining time until next setpoint | 2 bytes | remaining time in minutes. triggered every 5" by RC300|
 | 10 | | 1 byte| |
 | 11 | temperature level | 1 byte  | eco : 1, comfort1 : 2, comfort2 : 3, comfort3 : 4 |
-| 12 | | 1 byte |
-| 13 + 14 | | 2 bytes |
+| 12 | ? | 1 byte |
+| 13 + 14 | ? | 2 bytes |
 | 15 | return temperature | 2 bytes, *10 |  | 
 
 
