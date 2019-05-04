@@ -1,6 +1,6 @@
 ### The Monitor telegram 
 
-Monitor telegram is on these Ids for the following heating circuits:
+Monitor telegram is on these Type IDs for the following heating circuits:
 ```
 01A5 --> HC1
 01A6 --> HC2
@@ -16,7 +16,7 @@ Monitor telegram is on these Ids for the following heating circuits:
              start of data
 ```
 
-The data starts at the 7th byte straight after the typeID of `x01A5`.
+The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0 is the first byte of the data block and also represented as offset 1.
 
 # Telegram Type 01A5
 
