@@ -1,4 +1,6 @@
+### How to interpret the tables below
 
+Take an example telegram:
 ```
 10 00 FF 00 01 A5 00 D7 21 00 00 00 00 30 01 84 01 01 03 01 84 01 F1 00 00 11 01 00 08 63 00
    data block --> 00 01 02 03 04 06 07 08 09 0A...
@@ -7,7 +9,7 @@
              start of data
 ```
 
-The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0 is the first byte of the data block and also represented as offset 1.
+The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0 is the first byte of the data block.
 
 # Type 01A5
 
