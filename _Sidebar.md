@@ -6,6 +6,7 @@
 * [Assembly and Configuration](Assembly-and-Configuration)
 * [Running and Monitoring](Running-and-monitoring)
 * [Supported ESP Hardware](supported-esp-hardware)
+* [Supported EMS Devices](supported-ems-devices)
 * [Troubleshooting](Troubleshooting)
 
 ### The EMS protocol
