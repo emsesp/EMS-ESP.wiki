@@ -18,7 +18,7 @@ Monitor telegram is on these Type IDs for the following heating circuits:
 
 The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0 is the first byte of the data block and also represented as offset 1.
 
-# Telegram Type 01A5
+# Type 01A5
 
 | data position (0..n) in decimal | description | format | notes | 
 | - | - | - | - |
@@ -37,7 +37,7 @@ The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0
 | 15 | return temperature | 2 bytes, *10 |  | 
 
 
-# Telegram Type 01B9
+# Type 01B9
 
 This telegram type is for managing the Heating mode 
 
@@ -71,7 +71,7 @@ SET to Manual mode ( manual temp is 20.5 (0x29) )
 | 10 | manual setpoint temperature  | 1 byte, *2 |  |
 
 
-# Telegram Type 01AF 
+# Type 01AF 
 
 Summer - Winter Mode 
 
