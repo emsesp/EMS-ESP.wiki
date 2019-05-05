@@ -17,7 +17,7 @@
 * [EMS+ SM100 Solar Module](SM100)
 
 ### The EMS decoder Circuit
-* [Building the Circuit](building-the-circuit)
+* [Building a simple Circuit](building-the-circuit)
 
 ### Customizing the code
 * [How the Code Works](how-the-code-works)
