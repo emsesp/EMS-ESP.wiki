@@ -1,12 +1,3 @@
-### The Monitor telegram 
-
-Monitor telegram is on these Type IDs for the following heating circuits:
-```
-01A5 --> HC1
-01A6 --> HC2
-01A7 --> HC3
-01A8 --> HC4
-```
 
 ```
 10 00 FF 00 01 A5 00 D7 21 00 00 00 00 30 01 84 01 01 03 01 84 01 F1 00 00 11 01 00 08 63 00
@@ -19,6 +10,8 @@ Monitor telegram is on these Type IDs for the following heating circuits:
 The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0 is the first byte of the data block and also represented as offset 1.
 
 # Type 01A5
+
+0x1A5 is a monitoring telegram from the 1st Heat Controller (HC1). The other HCs use `01A6`, `01A7` and `01A8` respectively and share the same format as below.
 
 | data position (0..n) in decimal | description | format | notes | 
 | - | - | - | - |
