@@ -2,7 +2,7 @@
 [Change log](https://github.com/proddy/EMS-ESP/blob/master/CHANGELOG.md)
 
 ### Getting started
-* [Building the Firmware](Building-the-Firmware)
+* [Building the Firmware](Building-and-Uploading-the-Firmware)
 * [Assembly and Configuration](Assembly-and-Configuration)
 * [Running and Monitoring](Running-and-monitoring)
 * [Supported ESP Hardware](supported-esp-hardware)
