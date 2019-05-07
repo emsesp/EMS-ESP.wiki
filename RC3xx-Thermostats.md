@@ -54,9 +54,9 @@ SET to Manual mode ( manual temp is 20.5 (0x29) )
 | data position (0..n) in decimal | description | format | notes | 
 | - | - | - | - |
 | 0 | operation mode | 1 byte | (Auto=xFF, Manual=x00) |
-| 1 | comfort1 level | 1 byte, *2 |  |
+| 1 | comfort3 level | 1 byte, *2 |  |
 | 2 | comfort2 level | 1 byte, *2 |  |
-| 3 | comfort3 level | 1 byte, *2 |  |
+| 3 | comfort1 level | 1 byte, *2 |  |
 | 4 | eco level  | 1 byte, *2 |  |
 | 5 |  |  |  |                                         
 | 6 |  |  |  |                                          
