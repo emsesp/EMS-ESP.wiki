@@ -23,7 +23,6 @@ The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0
 | 4 | target flow temperature | 1 byte, *2 | target flow temp  |
 | 6 | current setpoint temperature | 1 byte, *2 | same as #2 |
 | 7 | next setpoint temperature | 1 byte, *2 | note, only when in auto mode |
-| 8 | mode | 1 byte, 1st bit | 1=night, 0=day **(needs verifying!)** |
 | 8 | remaining time until next temp change | 2 bytes | remaining time in minutes.|
 | 10 | ? | 1 byte| |
 | 11 | Current temperature mode | 1 byte  | eco : 1, comfort1 : 2, comfort2 : 3, comfort3 : 4 |
@@ -61,7 +60,7 @@ SET to Manual mode ( manual temp is 20.5 (0x29) )
 | 5 |  |  |  |                                         
 | 6 |  |  |  |                                          
 | 7 |  |  |  |                                           
-| 8 | temporary setpoint temperature  | 1 byte, *2 |  |
+| 8 | temporary setpoint temperature  | 1 byte, *2 | when changing of templevel (in auto) value is reset and set to FF  |
 | 9 |  |  |  |                                           
 | 10 | manual setpoint temperature  | 1 byte, *2 |  |
 
