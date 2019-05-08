@@ -18,7 +18,7 @@ The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0
 | data position (0..n) in decimal | description | format | notes | 
 | - | - | - | - |
 | 0 + 1 | current room temperature | 2 bytes, *10 |
-| 2 | room night set point temperature | 1 byte, *2 | **(needs verifying!)** |
+| 2 | room night set point temperature | 1 byte, *2 | **(needs verifying!)** most probably to be processed as bit(s) |
 | 3 | current target temperature | 1 byte, *2 | current target value |
 | 4 | target flow temperature | 1 byte, *2 | target flow temp  |
 | 6 | current setpoint temperature | 1 byte, *2 | same as #2 |
