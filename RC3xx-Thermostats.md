@@ -21,7 +21,7 @@ The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0
 | 2 | ?? (room night set point temperature) | 1 byte, *2 | **(needs verifying!)** most probably to be processed as bit(s) known values are always in (03, 21 ,23)|
 | 3 | current target temperature | 1 byte, *2 | current target value |
 | 4 | target flow temperature | 1 byte, *2 | target flow temp  |
-| 6 | current setpoint temperature | 1 byte, *2 | same as #2 |
+| 6 | current setpoint temperature | 1 byte, *2 | temperature for current mode |
 | 7 | next setpoint temperature | 1 byte, *2 | note, only when in auto mode |
 | 8 | remaining time until next temp change | 2 bytes | remaining time in minutes.|
 | 10 | ? | 1 byte| |
