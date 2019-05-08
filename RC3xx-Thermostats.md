@@ -19,9 +19,9 @@ The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0
 | - | - | - | - |
 | 0 + 1 | current room temperature | 2 bytes, *10 |
 | 2 | room night set point temperature | 1 byte, *2 | **(needs verifying!)** |
-| 3 | set point temperature | 1 byte, *2 | current target value |
-| 4 | boiler set temperature | 1 byte, *2 | **(needs verifying!)** |
-| 6 | reference set point temperature | 1 byte, *2 | same as #2 |
+| 3 | current target temperature | 1 byte, *2 | current target value |
+| 4 | target flow temperature | 1 byte, *2 | target flow temp  |
+| 6 | current setpoint temperature | 1 byte, *2 | same as #2 |
 | 7 | next setpoint temperature | 1 byte, *2 | note, only when in auto mode |
 | 8 | mode | 1 byte, 1st bit | 1=night, 0=day **(needs verifying!)** |
 | 8 | remaining time until next setpoint | 2 bytes | remaining time in minutes. triggered every 5" by RC300|
