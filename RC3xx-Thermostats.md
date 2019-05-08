@@ -64,14 +64,6 @@ SET to Manual mode ( manual temp is 20.5 (0x29) )
 | 8 | temporary setpoint temperature  | 1 byte, *2 |  |
 | 9 |  |  |  |                                           
 | 10 | manual setpoint temperature  | 1 byte, *2 |  |
-| 9 |  |  |  |  
-| 9 |  |  |  |  
-| 9 |  |  |  |  
-| 9 |  |  |  |  
-| 9 |  |  |  |  
-| 9 |  |  |  |  
-| 9 |  |  |  |  
-| 9 |  |  |  |  
 
 # Type 01AF 
 
