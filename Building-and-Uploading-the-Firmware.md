@@ -31,7 +31,7 @@ edit `platformio.ini` to set `env_default` to your board type, then
 
 A pre-baked firmware for the Wemos D1 mini is available in the GitHub [releases](https://github.com/proddy/EMS-ESP/releases) which you can upload yourself using the [esptool](https://github.com/espressif/esptool) bootloader with
 
-`esptool.py -p <com port> write_flash 0x00000 <firmware.bin file>`
+`esptool.py -p COM3 write_flash 0x00000 firmware_d1_mini.bin`
 
 Here's how to set it up on Windows:
 
