@@ -14,10 +14,11 @@ The onboard LED will flash if there is no connection with the EMS bus. You can d
 ### ESP is un-stable and reboots frequently
 
 Make sure you have all the latest libraries. In PlatformIO do:
-
-`platformio init`
-`platformio update`
-`platformio upgrade`
+```
+platformio init
+platformio update
+platformio upgrade
+```
 
 and erase the flash with:
 
