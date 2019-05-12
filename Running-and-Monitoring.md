@@ -9,7 +9,7 @@ Type 'log v' and Enter and you'll be seeing verbose logging messages. ANSI color
 
 ![Telnet](https://github.com/proddy/EMS-ESP/raw/master/doc/telnet/telnet_verbose.PNG)
 
-To see the current stats and collected values type 'info'. Watch out for unsuccessful telegram packets in the #CrcErrors line.
+To see the current stats and collected values type 'info'. Note it is normal behavior to see a few CrcErrors as this is usually noise on the line.
 
 ![Telnet](https://github.com/proddy/EMS-ESP/raw/master/doc/telnet/telnet_stats.PNG)
 
