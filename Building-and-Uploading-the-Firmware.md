@@ -7,7 +7,7 @@
 - Restart the PC (if using Windows) to apply the new PATH settings. It should now detect Git
 - Install the VSC extension "PlatformIO IDE" then click reload to activate it
 - Git clone this repo, eith using `git clone` from PlatformIO's terminal or the Git GUI interface
-- Create a `platformio.ini` based on the `platformio.ini-example` making the necessary changes for your board type
+- Create a `platformio.ini` based on the `platformio.ini-example` making the necessary changes for your board type. **Note**: this ini file is based on PlatformIO version 4 which at the time of writing is still in Beta, so use `pio upgrade --dev`to switch over to the latest dev build of PlatformIO.
 
 **On Linux (e.g. Ubuntu under Windows 10):**
 
