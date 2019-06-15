@@ -17,7 +17,7 @@
 * [EMS+ SM100 Solar Module](SM100)
 
 ### The EMS gateway circuit
-* [Building your own simple test circuit](building-the-circuit)
+* [Building your own simple test circuit](building-your-own-test-circuit)
 * [EMS Gateway](ems-gateway)
 
 ### Customizing the code
