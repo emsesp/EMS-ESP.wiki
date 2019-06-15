@@ -16,8 +16,9 @@
 * [EMS+ RC3x0/RC1010 Thermostats](RC3xx-Thermostats)
 * [EMS+ SM100 Solar Module](SM100)
 
-### The EMS decoder circuit
-* [Building a simple circuit](building-the-circuit)
+### The EMS gateway circuit
+* [Building your own simple test circuit](building-the-circuit)
+* [EMS Gateway](ems-gateway)
 
 ### Customizing the code
 * [How the Code Works](how-the-code-works)
