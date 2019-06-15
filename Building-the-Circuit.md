@@ -1,4 +1,4 @@
-Included is a prototype board you can build yourself on a breadboard.
+Here is a prototype board you can build yourself on a breadboard.
 
 The breadboard layout was done using [DIY Layout Creator](https://github.com/bancika/diy-layout-creator) and sources files are included in this repo.
 
@@ -9,10 +9,6 @@ The schematic used:
 ![Schematic](https://github.com/proddy/EMS-ESP/raw/master/doc/schematics/circuit.png)
 
 *Optionally I've also added 2 0.5A/72V polyfuses between the EMS and the two inductors L1 and L2 for extra protection.*
-
-And here's a version using an early prototype board from **bbqkees**:
-
-![WemosD1](https://github.com/proddy/EMS-ESP/raw/master/doc/schematics/wemos_kees.png)
 
 ### Powering The EMS Circuit
 
