@@ -27,23 +27,25 @@ edit `platformio.ini` to set `env_default` to your board type, then
 % platformio run -t upload
 ```
 
-## Using the Pre-built Firmware
+## Using the pre-built Firmware
 
-A pre-baked firmware for the Wemos D1 mini is available in the GitHub [releases](https://github.com/proddy/EMS-ESP/releases) which you can upload yourself using the [esptool](https://github.com/espressif/esptool) bootloader, for example:
+A pre-baked firmware for the Wemos D1 mini is available in the GitHub [releases](https://github.com/proddy/EMS-ESP/releases) which you can upload yourself using the [esptool](https://github.com/espressif/esptool) bootloader.
 
-`esptool.py -p COM3 write_flash 0x00000 firmware_d1_mini.bin`
-
-or
-
-`esptool.py -p COM3 write_flash 0x00000 .\.pioenvs\nodemcuv2\firmware_nodemcuv2.bin`
-
-Here's how to set it up on Windows:
+**Here's how to install using Windows for the first time:**
 
 1. Check if you have **python 2.7** installed. If not [download it](https://www.python.org/downloads/) and make sure you select the option to add Python to the windows PATH
-2. Then install the ESPTool by running `pip install esptool` from a command prompt
+2. Install ESPTool by running `pip install esptool` if you have PlatformIO pre-installed
+3. Download the firmware with `wget https://github.com/proddy/EMS-ESP/releases/latest/firmware_d1_mini.bin`
+4. `esptool.py -p COM3 write_flash 0x00000 firmware_d1_mini.bin` if your USB is on COM3
 
-The ESP8266 will start in Access Point (AP) mode. Connect via WiFi to the SSID **EMS-ESP** and telnet to **192.168.4.1**. Then use the `set wifi_ssid/set wifi_password` command to configure your own network settings. Alternatively connect the ESP8266 to your PC and open a Serial monitor (with baud 115200) to configure the settings. Make sure you disable Serial support before connecting the EMS lines using `set serial off`.
+The ESP8266 will start in Access Point (AP) mode which you can connect using a WiFi computer/tablet/phone to the SSID **EMS-ESP** and then telnet to **192.168.4.1**. First thing is to set the wifi credentials with `set wifi_ssid` and `set wifi_password`. Alternatively, you can connect the ESP8266 to your PC and open a Serial monitor (with baud 115200) to configure these settings. Important! Make sure you disable Serial support before connecting the EMS lines using `set serial off`.
 
-`set` wil list all currently stored settings.
+`set` will list all currently stored settings.
 
 `set erase` will clear all settings.
+
+**For upgrading:**
+
+1. `wget https://raw.githubusercontent.com/esp8266/Arduino/master/tools/espota.py`
+2. `wget https://github.com/proddy/EMS-ESP/releases/latest/firmware_d1_mini.bin`
+3. `python espota.py -i ems-esp -f firmware_d1_mini.bin`
