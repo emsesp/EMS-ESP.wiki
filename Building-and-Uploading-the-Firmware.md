@@ -9,23 +9,33 @@
 - Git clone this repo, eith using `git clone` from PlatformIO's terminal or the Git GUI interface
 - Create a `platformio.ini` based on the `platformio.ini-example` making the necessary changes for your board type. **Note**: this ini file is based on PlatformIO version 4 which at the time of writing is still in Beta, so use `pio upgrade --dev`to switch over to the latest dev build of PlatformIO.
 
-**On Linux (e.g. Ubuntu under Windows 10):**
+**On Linux/Ubuntu:**
 
-Make sure Python 2.7 is installed, then...
-```python
-% pip install -U platformio
-% sudo platformio upgrade
-% platformio platform update
-% platformio lib upgrade
+install python 2.7:
+`% sudo apt-get update`
+`% sudo apt install python-pip`
 
-% git clone https://github.com/proddy/EMS-ESP.git
-% cd EMS-ESP
-% cp platformio.ini-example platformio.ini
-```
-edit `platformio.ini` to set `env_default` to your board type, then
-```c
-% platformio run -t upload
-```
+check you have Python version 2.7 installed: `% python`
+
+install platformio (see  https://docs.platformio.org/en/latest/installation.html): `% python -c "$(curl -fsSL https://raw.githubusercontent.com/platformio/platformio/develop/scripts/get-platformio.py)"`
+
+edit ~/.profile and add: `export PATH=$PATH:~/.platformio/penv/bin`
+
+`exit`, and start a new shell
+
+upgrade to latest dev build of platformio:
+`% pio --version`
+`% pio upgrade --dev`
+
+get code: `git clone https://github.com/proddy/EMS-ESP.git`
+
+copy platformio: `cp platformio.ini-example platformio.ini`
+
+build: `pio run`
+
+upload: `pio run -t upload`
+
+debug stack dump: `% python scripts/decoder_linux.py -s -e .pio/build/debug/firmware_d1_mini.elf scripts/stackdmp.txt`
 
 ## Using the pre-built Firmware
 
