@@ -1,41 +1,41 @@
 ### Using PlatformIO Standalone
 
-**On Windows:**
+**On Windows using the IDE:**
 
 - Download [Git](https://git-scm.com/download/win) (install using the default settings)
 - Download and install [Visual Studio Code](https://code.visualstudio.com/docs/?dv=win) (VSC). It's like 40MB so don't confuse with the commercial Microsoft Visual Studio.
 - Restart the PC (if using Windows) to apply the new PATH settings. It should now detect Git
-- Install the VSC extension "PlatformIO IDE" then click reload to activate it
-- Git clone this repo, eith using `git clone` from PlatformIO's terminal or the Git GUI interface
-- Create a `platformio.ini` based on the `platformio.ini-example` making the necessary changes for your board type. **Note**: this ini file is based on PlatformIO version 4 which at the time of writing is still in Beta, so use `pio upgrade --dev`to switch over to the latest dev build of PlatformIO.
+- Install the VSC extension "PlatformIO IDE"
+- Git clone this repo with F1->git clone
+- Create a `platformio.ini` based on the `platformio.ini-example` making the necessary changes for your board type. Also decide between debug or release.
+- Upgrade PlatformIO to the latest with `pio upgrade --dev` if you're not on version 4.0 yet
+- Use the build targets in PlatformIO's side bar or the buttons in the bottom bar to build & upload
 
-**On Linux/Ubuntu:**
+**On Linux/Ubuntu using Command Line Interface:**
 
-install python 2.7:
-`% sudo apt-get update`
-`% sudo apt install python-pip`
+install python 2.7: `% sudo apt install python-pip`
 
-check you have Python version 2.7 installed: `% python`
+double check you have Python version 2.7 installed: `% python`
 
 install platformio (see  https://docs.platformio.org/en/latest/installation.html): `% python -c "$(curl -fsSL https://raw.githubusercontent.com/platformio/platformio/develop/scripts/get-platformio.py)"`
 
-edit ~/.profile and add: `export PATH=$PATH:~/.platformio/penv/bin`
+edit `~/.profile` and add: `export PATH=$PATH:~/.platformio/penv/bin` to the end
 
 `exit`, and start a new shell
 
-upgrade to latest dev build of platformio:
-`% pio --version`
-`% pio upgrade --dev`
+upgrade to latest dev build of platformio to get on version 4: `% pio upgrade --dev`
 
-get code: `git clone https://github.com/proddy/EMS-ESP.git`
+get the EMS-ESP code: `git clone https://github.com/proddy/EMS-ESP.git`
 
-copy platformio: `cp platformio.ini-example platformio.ini`
+create your own platformio.ini file: `cp platformio.ini-example platformio.ini`
 
-build: `pio run`
+edit the `platformio.ini` to set the board type
 
-upload: `pio run -t upload`
+build the firmware: `pio run`
 
-debug stack dump: `% python scripts/decoder_linux.py -s -e .pio/build/debug/firmware_d1_mini.elf scripts/stackdmp.txt`
+upload to firmware: `pio run -t upload`
+
+quick debug tip: To analyze stack dumps from crashes use: `% python scripts/decoder_linux.py -s -e .pio/build/debug/firmware_d1_mini.elf scripts/stackdmp.txt`
 
 ## Using the pre-built Firmware
 
