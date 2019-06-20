@@ -2,7 +2,7 @@ Most Bosch branded boilers that support the Logamatic EMS bus protocols work wit
 
 ## Which thermostats are supported?
 
-Thermostats types are constantly added to the database (see file `ems_devices.h` or type `devices` in the command window) when discovered by users. As of version 1.7 they are:
+Thermostats types are constantly added to the database (see file `ems_devices.h` or type `devices` in the command window) when discovered by users. As of version 1.8 they are:
 
 * Sieger ES73
 * RC10/Nefit Moduline 100
@@ -26,7 +26,8 @@ Thermostats types are constantly added to the database (see file `ems_devices.h`
 * Buderus Logamax plus/GB192
 * Sieger BK15 Boiler/Nefit Smartline
 * Bosch Condens 2500/Junkers Cerapur Comfort
-* Nefit Proline                                                                                                                                                                                                                                                                                                                                                                                                                                                                            * MM10 Mixer Module
+* Nefit Proline
+* MM10 Mixer Module
 * WM10 Switch Module
 * MM100 Mixing Module
 * MM100 Mixing Module
@@ -34,7 +35,10 @@ Thermostats types are constantly added to the database (see file `ems_devices.h`
 * BC10 Base Controller
 * BC25 Base Controller
 * Nefit Moduline Easy Connect
+* Bosch Easy Connect
 * SM10 Solar Module
 * SM100 Solar Module
+* Junkers ISM1 Solar Module
 * EMS-OT OpenTherm converter (not fully tested)
 * Web Gateway KM200
+* HeatPump Module
