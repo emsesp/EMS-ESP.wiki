@@ -10,14 +10,14 @@ Thermostats types are constantly added to the database (see file `ems_devices.h`
 * RC20F
 * RC30/Nefit Moduline 400
 * RC35
-* RC300/RC310 *
+* RC300/RC310 **!**
 * Nefit Moduline 1010
 * Junkers FR10
-* TC100/Nefit Easy *
-* Bosch Easy *
-* Bosch CW100 *
+* TC100/Nefit Easy **!**
+* Bosch Easy **!**
+* Bosch CW100 **!**
 
-* = read-only currently supported. Not able to change settings.
+**!** = read-only currently supported. Not able to change settings.
 
 ## Which boilers and other EMS devices are supported?
 
