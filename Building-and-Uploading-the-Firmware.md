@@ -41,14 +41,14 @@ quick debug tip: To analyze stack dumps from crashes use: `% python scripts/deco
 
 A pre-baked firmware for the Wemos D1 mini is available in the GitHub [releases](https://github.com/proddy/EMS-ESP/releases) which you can upload yourself using the [esptool](https://github.com/espressif/esptool) bootloader.
 
-**Here's how to install using Windows for the first time:**
+**Here's how to install for the first time:**
 
 1. Check if you have **python 2.7** installed. If not [download it](https://www.python.org/downloads/) and make sure you select the option to add Python to the windows PATH
-2. Install ESPTool by running `pip install esptool` if you have PlatformIO pre-installed
+2. Install ESPTool by running `pip install esptool`
 3. Download the firmware with `wget https://github.com/proddy/EMS-ESP/releases/latest/firmware_d1_mini.bin`
-4. `esptool.py -p COM3 write_flash 0x00000 firmware_d1_mini.bin` if your USB is on COM3
+4. `esptool.py -p COM3 write_flash 0x00000 firmware_d1_mini.bin` (use COM* for windows, /dev/tty* for Linux/OSX)
 
-The ESP8266 will start in Access Point (AP) mode which you can connect using a WiFi computer/tablet/phone to the SSID **EMS-ESP** and then telnet to **192.168.4.1**. First thing is to set the wifi credentials with `set wifi_ssid` and `set wifi_password`. Alternatively, you can connect the ESP8266 to your PC and open a Serial monitor (with baud 115200) to configure these settings. Important! Make sure you disable Serial support before connecting the EMS lines using `set serial off`.
+The ESP8266 will start in Access Point (AP) mode which you can connect using a WiFi enabled laptop/tablet/phone to the SSID **ems-esp** and then open the URL http://ems-esp or http://192.168.4.1 to set the wifi and mqtt settings.
 
 `set` will list all currently stored settings.
 
