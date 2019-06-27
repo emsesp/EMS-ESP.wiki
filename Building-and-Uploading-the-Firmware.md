@@ -50,10 +50,6 @@ A pre-baked firmware for the Wemos D1 mini is available in the GitHub [releases]
 
 The ESP8266 will start in Access Point (AP) mode which you can connect using a WiFi enabled laptop/tablet/phone to the SSID **ems-esp** and then open the URL http://ems-esp or http://192.168.4.1 to set the wifi and mqtt settings.
 
-`set` will list all currently stored settings.
-
-`set erase` will clear all settings.
-
 **For upgrading:**
 
 1. `wget https://raw.githubusercontent.com/esp8266/Arduino/master/tools/espota.py`
