@@ -38,6 +38,8 @@ A quick test is to manually send a command with verbose logging enabled, for exa
 
 will request the version details from the Device ID 0x10 (which is an RC30 thermostat).
 
+Try a different Tx setting with `set tx_mode`. 0 is default, 1 works well for EMS+, 2 is a new improved forumla and 3 is Junkers specific.
+
 ### Anything else?
 
 Log a GitHub issue. Include all details and a copy of the `system` command output.
