@@ -42,6 +42,8 @@ Try a different Tx setting with `set tx_mode`. 0 is default, 1 works well for EM
 
 ### Anything else?
 
+Use a telnet client (e.g. [putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)) to see the logs.
+
 Log a GitHub issue. Include all details and a copy of the `system` command output.
 
 
