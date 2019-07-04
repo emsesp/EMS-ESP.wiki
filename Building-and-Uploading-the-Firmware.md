@@ -6,7 +6,7 @@
 - Download and install [Visual Studio Code](https://code.visualstudio.com/docs/?dv=win) (VSC). It's like 40MB so don't confuse with the commercial Microsoft Visual Studio.
 - Restart the PC (if using Windows) to apply the new PATH settings. It should now detect Git
 - Install the VSC extension "PlatformIO IDE"
-- Git clone this repo with F1->git clone
+- Git clone this repo with F1->git clone->https://github.com/proddy/EMS-ESP.git
 - Create a `platformio.ini` based on the `platformio.ini-example` making the necessary changes for your board type. Also decide between debug or release.
 - Upgrade PlatformIO to the latest with `pio upgrade --dev` if you're not on version 4.0 yet
 - Use the build targets in PlatformIO's side bar or the buttons in the bottom bar to build & upload
