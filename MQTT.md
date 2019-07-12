@@ -6,7 +6,7 @@ Similarly the thermostat values are also sent as a JSON package with the topic `
 
 `{"thermostat_currtemp":"19.8","thermostat_seltemp":"16.0","thermostat_mode":"manual"}`
 
-These incoming MQTT topics are also handled:
+These incoming MQTT topics are currently supported:
 
 | topic               | ID in my_config.h         | Payload                | Description                              |
 | ------------------- | ------------------------- | ---------------------- | ---------------------------------------- |
@@ -14,6 +14,13 @@ These incoming MQTT topics are also handled:
 | thermostat_cmd_mode | TOPIC_THERMOSTAT_CMD_MODE | auto, day, night       | sets the thermostat mode                 |
 | wwactivated         | TOPIC_BOILER_WWACTIVATED  | 0 or 1                 | turns boiler warm water on/off (not tap) |
 | boiler_cmd_wwtemp   | TOPIC_BOILER_CMD_WWTEMP   | temperature as a float | sets the boiler wwtemp current setpoint  |
+| thermostat_cmd_hc | TOPIC_THERMOSTAT_CMD_HC | 1, 2, 3 | choose which heating circuit | 
+| thermostat_nighttemp | TOPIC_THERMOSTAT_CMD_NIGHTTEMP | temperature as float | sets the night temperature |
+| thermostat_daytemp | TOPIC_THERMOSTAT_CMD_DAYTEMP | temperature as float | sets the day temperature |
+| thermostat_holidaytemp | TOPIC_THERMOSTAT_CMD_HOLIDAYTEMP | temperature as float | sets the holiday temperature |
+| thermostat_comfort | TOPIC_BOILER_CMD_COMFORT | temperature as float | sets the comfort temperature |
+| shower_timer | TOPIC_SHOWER_TIMER | 0 or 1 | enables/disables shower timer |
+| shower_alert | TOPIC_SHOWER_ALERT | 0 or 1 | enables/disables shower alert |
 
 If MQTT is not used use 'set mqtt_host' to remove it.
 
