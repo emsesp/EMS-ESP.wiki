@@ -1,14 +1,16 @@
-The boiler data is collected and sent as a single JSON object to MQTT TOPIC `home/ems-esp/boiler_data`. The `home` preifx is the MQTT topic prefix and can be customized in `my_config.h`. A hash is generated (CRC32 based) to determine if the payload has changed, otherwise it will not be sent. An example payload looks like:
+The boiler data is collected and sent as a single JSON object to MQTT TOPIC `home/ems-esp/boiler_data`. The `home` prefix to the topic can be customized via MQTT_BASE in the `my_config.h`. A hash is generated to determine if the payload has changed, otherwise it will not be sent.
 
-`{"wWSelTemp":"60","selFlowTemp":"5.0","outdoorTemp":"?","wWActivated":"on","wWComfort":"Comfort","wWCurTmp":"46.0","wWCurFlow":"0.0","wWHeat":"on","curFlowTemp":"54.2","retTemp":"51.5","burnGas":"off","heatPmp":"off","fanWork":"off","ignWork":"off","wWCirc":"off","selBurnPow":"0","curBurnPow":"0","sysPress":"1.2","boilTemp":"56.7","pumpMod":"0","ServiceCode":"0H"}`
+An example payload for the boiler data looks like:
 
-Similarly the thermostat values are also sent as a JSON package with the topic `home/ems-esp/thermostat_data` along with the current mode, room temperature and set temperature:
+`{"wWComfort":"Hot","wWSelTemp":60,"selFlowTemp":5,"selBurnPow":0,"curBurnPow":0,"pumpMod":0,"wWCurTmp":35.5,"wWCurFlow":0,"curFlowTemp":46.6,"retTemp":41.2,"sysPress":1.8,"boilTemp":49.7,"wWActivated":"on","burnGas":"off","heatPmp":"off","fanWork":"off","ignWork":"off","wWCirc":"off","wWHeat":"on","ServiceCode":"0H","ServiceCodeNumber":203}`
 
-`{"thermostat_currtemp":"19.8","thermostat_seltemp":"16.0","thermostat_mode":"manual"}`
+Similarly the thermostat values are also sent as a JSON package with the topic `home/ems-esp/thermostat_data` along with the current mode, room temperature, set temperature and which heating circuit is selected:
+
+`{"thermostat_hc":"1","thermostat_seltemp":20.5,"thermostat_currtemp":22.4,"thermostat_mode":"auto"}`
 
 These incoming MQTT topics are currently supported:
 
-| topic               | ID in my_config.h         | Payload                | Description                              |
+| Topic               | ID as defined in my_config.h         | Payload                | Description                              |
 | ------------------- | ------------------------- | ---------------------- | ---------------------------------------- |
 | thermostat_cmd_temp | TOPIC_THERMOSTAT_CMD_TEMP | temperature as a float | sets the thermostat current setpoint     |
 | thermostat_cmd_mode | TOPIC_THERMOSTAT_CMD_MODE | auto, day, night       | sets the thermostat mode                 |
@@ -22,6 +24,8 @@ These incoming MQTT topics are currently supported:
 | shower_timer | TOPIC_SHOWER_TIMER | 0 or 1 | enables/disables shower timer |
 | shower_alert | TOPIC_SHOWER_ALERT | 0 or 1 | enables/disables shower alert |
 
-If MQTT is not used use 'set mqtt_host' to remove it.
+For example to change the thermostat set temperature to 20 degrees send the value `20` as the payload to the topic `home/ems-esp/thermostat_cmd_temp`.
+
+If MQTT is not used use an empty host name. Issuing the command 'set mqtt_host' will also remove it.
 
 Some home automation systems such as Domoticz and OpenHab have special formats for their MQTT messages so I would advise to use [node-red](https://nodered.org/) as a parser like in [this example](https://www.domoticz.com/forum/download/file.php?id=18977&sid=67d048f1b4c8833822175eac6b55ecff).
