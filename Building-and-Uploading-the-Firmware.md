@@ -47,11 +47,11 @@ A pre-baked firmware for the Wemos D1 mini is available in the GitHub [releases]
 2. Install ESPTool by running `pip install esptool`
 3. Download the firmware with
  `wget https://github.com/proddy/EMS-ESP/releases/latest/download/firmware_d1_mini.bin`
-4. `esptool.py -p COM3 write_flash 0x00000 firmware_d1_mini.bin` (use COM* for windows, /dev/tty* for Linux/OSX)
+4. `esptool -p COM3 write_flash 0x00000 firmware_d1_mini.bin` (use COM* for windows, /dev/tty* for Linux/OSX)
 
 The ESP8266 will start in Access Point (AP) mode which you can connect using a WiFi enabled laptop/tablet/phone to the SSID **ems-esp** and then open the URL http://ems-esp or http://192.168.4.1 to set the wifi and mqtt settings.
 
-**For upgrading:**
+**For upgrading via OTA (Over The Air):**
 
 1. `wget https://raw.githubusercontent.com/esp8266/Arduino/master/tools/espota.py`
 2. `wget https://github.com/proddy/EMS-ESP/releases/latest/download/firmware_d1_mini.bin`
