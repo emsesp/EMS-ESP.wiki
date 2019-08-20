@@ -18,7 +18,7 @@ The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0
 ### Reading and Writing from an EMS+ Telegram
 
 ```
-Reading 25 bytes of data from 0x1A5 its: send 0B 90 FF 00 02 01 67
+Reading 2 bytes of data from 0x1A5 its: send 0B 90 FF 00 02 01 A5
 Meaning:
 0B - sender
 90 - receiver (RC300) (Read request)
