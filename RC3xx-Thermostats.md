@@ -15,7 +15,28 @@ TTTTT = type, 2 bytes
 
 The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0 is the first byte of the data block.
 
-### Reading from an EMS+ Telegram
+### Reading and Writing from an EMS+ Telegram
+
+```
+Reading 25 bytes of data from 0x1A5 its: send 0B 90 FF 00 02 01 67
+Meaning:
+0B - sender
+90 - receiver (RC300) (Read request)
+FF - EMS+ extended mode
+00 - offset
+02 - data length to query
+01 A5 - EMS+ Command/Type
+
+And writing a value of 0x77 to type 0x1B9 its: send 0B 10 FF 08 01 B9 77
+
+Meaning:
+0B - sender
+10 - receiver (RC300) (Write request)
+FF - EMS+ extended mode
+08 - offset
+01 B9 - EMS+ Command/Type
+77 - the value to write
+```
 
 example to retrieve 25 bytes of data from HC1:
 
@@ -23,6 +44,8 @@ example to retrieve 25 bytes of data from HC1:
 send 0B 90 FF 00 19 01 A5
 Thermostat -> me, type 0x01A5, telegram: 10 0B FF 00 01 A5 00 D3 21 22 00 00 22 27 00 EF 01 01 03 00 EF 01 4B 00 00 11 01 04 08 42 00 (CRC=ED) #data=25
 ```
+
+
 
 # Type 01A5
 
