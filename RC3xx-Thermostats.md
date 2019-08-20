@@ -20,7 +20,7 @@ The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0
 example to retrieve 25 bytes of data from HC1:
 
 ```
-Sending raw: 0B 90 FF 00 19 01 A5 00
+send 0B 90 FF 00 19 01 A5
 Thermostat -> me, type 0x01A5, telegram: 10 0B FF 00 01 A5 00 D3 21 22 00 00 22 27 00 EF 01 01 03 00 EF 01 4B 00 00 11 01 04 08 42 00 (CRC=ED) #data=25
 ```
 
