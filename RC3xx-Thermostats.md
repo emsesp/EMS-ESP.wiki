@@ -15,6 +15,15 @@ TTTTT = type, 2 bytes
 
 The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0 is the first byte of the data block.
 
+### Reading from an EMS+ Telegram
+
+example to retrieve 25 bytes of data from HC1:
+
+```
+Sending raw: 0B 90 FF 00 19 01 A5 00
+Thermostat -> me, type 0x01A5, telegram: 10 0B FF 00 01 A5 00 D3 21 22 00 00 22 27 00 EF 01 01 03 00 EF 01 4B 00 00 11 01 04 08 42 00 (CRC=ED) #data=25
+```
+
 # Type 01A5
 
 0x1A5 is a monitoring telegram from the 1st Heat Controller (HC1). The other HCs use `01A6`, `01A7` and `01A8` respectively and share the same format as below.
@@ -92,4 +101,5 @@ Thermostat -> all, type 0x01AF telegram: 10 00 FF 07 01 AF 00 (Off)
 Thermostat -> all, type 0x01AF telegram: 10 00 FF 07 01 AF 01 (Automatic)
 Thermostat -> all, type 0x01AF telegram: 10 00 FF 07 01 AF 02 (Forced)
 ```
+
 
