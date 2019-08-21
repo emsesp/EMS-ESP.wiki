@@ -15,7 +15,7 @@ TTTTT = type, 2 bytes
 
 The data starts at the 7th byte straight after the typeID of `x01A5`. Position 0 is the first byte of the data block.
 
-### Reading and Writing from an EMS+ Telegram
+### Reading from and Writing to an EMS+ Telegram
 
 ```
 Reading 2 bytes of data from 0x1A5 its: send 0B 90 FF 00 02 01 A5
