@@ -1,8 +1,8 @@
-### Using PlatformIO Standalone
+## A. Building yourself from the source code
 
+This requires PlatformIO.
 
-
-**On Windows using the IDE:**
+### On Windows using the PlatformIO IDE:
 
 - Download [Git](https://git-scm.com/download/win) (install using the default settings)
 - Download and install [Visual Studio Code](https://code.visualstudio.com/docs/?dv=win) (VSC)
@@ -21,20 +21,28 @@ npm install --only=dev
 - Check you can build the web files by typing `gulp` or `node .\node_modules\gulp\bin\gulp.js`. Do this command from within the `webfilesbuilder` folder.
 - Finally use the build targets in PlatformIO's side bar or the buttons in the bottom bar to build & upload
 
-**On Ubuntu using Command Line Interface:**
+### On Ubuntu using Command Line Interface:
 
-- install python 2.7: `% sudo apt install python-pip`
-- install platformio (see  https://docs.platformio.org/en/latest/installation.html): `% python -c "$(curl -fsSL https://raw.githubusercontent.com/platformio/platformio/develop/scripts/get-platformio.py)"`
-- edit `~/.profile` and add: `export PATH=$PATH:~/.platformio/penv/bin` to the end, then `exit`, and start a new shell
-- get the EMS-ESP code: `git clone https://github.com/proddy/EMS-ESP.git`
-- create your own platformio.ini file: `cp platformio.ini-example platformio.ini`
-- install NodeJS and Gulp as shown above
-- build the firmware: `pio run`
-- upload to firmware: `pio run -t upload`
+- Install python: `% sudo apt install python-pip`
+- Install PlatformIO (see  https://docs.platformio.org/en/latest/installation.html): `% python -c "$(curl -fsSL https://raw.githubusercontent.com/platformio/platformio/develop/scripts/get-platformio.py)"`
+- Edit `~/.profile` and add: `export PATH=$PATH:~/.platformio/penv/bin` to the end, then `exit`, and start a new shell
+- Grab the EMS-ESP code: `git clone https://github.com/proddy/EMS-ESP.git`
+- Create your own platformio.ini file: `cp platformio.ini-example platformio.ini`
+- Install NodeJS and Gulp as shown above
+- Build the firmware: `pio run`
+- Upload to firmware: `pio run -t upload`
 
-quick debug tip: To analyze stack dumps from crashes use: `% python scripts/decoder_linux.py -s -e .pio/build/debug/firmware_d1_mini.elf scripts/stackdmp.txt`
+### Modifying the web front end
 
-## Using the pre-built Firmware
+If you plan to make changes to the web (css/html/js) you can simulate the front-end by installing the npm modules in the wsemulator folder:
+```
+cd tools\wsemulator
+npm install --only=dev
+```
+for the first time and then using the `run` script to start it. e.g. `./run` or `./run.sh` just `run` depending on the OS.
+The password for the web admin user is **neo**.
+
+## B. Using the pre-built Firmware
 
 A pre-baked firmware for the Wemos D1 mini is available in the GitHub [releases](https://github.com/proddy/EMS-ESP/releases) which you can upload yourself using the [esptool](https://github.com/espressif/esptool) bootloader.
 
