@@ -15,7 +15,7 @@
 - Install the gulp module in the `tools/webfilesbuilder` folder with:
 ```
 cd tools/webfilesbuilder
-npm install gulp gulp-cli
+npm install --only=dev
 ```
 (ignore any deprecation warnings as the gulp file is still based on the old version 3 format.)
 - Check you can build the web files by typing `gulp` or `node .\node_modules\gulp\bin\gulp.js`. Do this command from within the `webfilesbuilder` folder.
