@@ -2,6 +2,8 @@
 
 When the EMS-ESP interface is running, it'll be either in WiFi Access Point mode (with an SSID called ems-esp and IP of 192.168.4.1) or in Client mode when it's connected to a WiFi network. Use a web browser to connect to the address and configure the settings. Alternatively you can use a telnet client to the same address.
 
+The default password for the web interface is **admin**.
+
 ## Monitoring The Output
 
 Use the telnet client to inform you of all activity and errors real-time. This is an example of the telnet output:
