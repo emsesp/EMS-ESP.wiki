@@ -26,6 +26,8 @@ First thing to do is isolate the root cause of the problem. Perhaps its the Tx l
 
 If compiled with the `debug` target the firmware will capture the stack dump of a crash. Use `crash dump` to output the stack, copy this to a file in scripts/stackdmp.txt (you may need to clean up the formatting) and run the `analyze_stackdmp.py` file to see where in the code the crash occurred. You can also do a `system` which will tell you what caused the last crash. Try and reproduce and log an issue in the GitHub project page if you have a repeatable and reproducible case.
 
+To analyze stack dumps on OSX/Linux use: `% python scripts/decoder_linux.py -s -e .pio/build/debug/firmware_*_.elf scripts/stackdmp.txt`
+
 In extreme cases erase the flash with `pio run -t erase` which will wipe the onboard flash including the SPIFFs where all the settings are stored, re-flash and add all your settings again.
 
 ### Tx is not working?
