@@ -11,12 +11,15 @@
 - Git clone this repo with "git clone" from the command palette and using the URL https://github.com/proddy/EMS-ESP.git
 - Create a `platformio.ini` based on the `platformio.ini-example` making the necessary changes for your board type. Also decide between debug or release.
 - Install NodeJS version 10 from [here](https://nodejs.org/en/download/)
-- Install the node libraries and Gulp module in the `tools/webfilesbuilder` folder by navigating to it and doing:
+- Test if Node is installed correctly by `node --version` 
+- Install the gulp module in the `tools/webfilesbuilder` folder with:
 ```
-   npm install gulp gulp-cli
+cd tools/webfilesbuilder
+npm install gulp gulp-cli
 ```
-(ignore any warnings as the gulp file is still based on the old version 3 format.)
-- Use the build targets in PlatformIO's side bar or the buttons in the bottom bar to build & upload
+(ignore any deprecation warnings as the gulp file is still based on the old version 3 format.)
+- Check you can build the web files by typing `gulp` or `node .\node_modules\gulp\bin\gulp.js`. Do this command from within the `webfilesbuilder` folder.
+- Finally use the build targets in PlatformIO's side bar or the buttons in the bottom bar to build & upload
 
 **On Ubuntu using Command Line Interface:**
 
