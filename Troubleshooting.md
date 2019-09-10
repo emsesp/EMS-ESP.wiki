@@ -15,25 +15,25 @@ The on-board blue LED will flash if there is no connection with the EMS bus. If 
 
 ### ESP is un-stable and reboots frequently?
 
-If you have compiled yourself, make sure you are using the latest libraries. In PlatformIO do:
+Try to isolate the root cause of the problem:
+
+1. Perhaps its the Tx logic, which can be disabled using `set listen_mode on` (or via the web). See next session below for Tx issues.
+2. Perhaps the MQTT is failing, which can be disabled with `set publish_time 0` or `set mqtt_enabled false` (or via the web).
+3. Perhaps the UART low level code to read the signals from the circuit is causing interference somewhere. Detach the ESP8266 from the circuit or gateway and start it without any of the GPIOs attached to see if it is any more stable.
+4. Check that the settings can be saved after a set command. Check with `set`
+5. Try wiping the ESP8266 and uploading again. Use `pio run -t erase`.
+
+Things to also check:
+
+1. If you have compiled the firmware yourself make sure you are using the latest libraries as the code is very sensitive to certain libraries. In PlatformIO do:
 ```
 pio init
 pio update
 pio upgrade
 ```
-
-First thing to do is isolate the root cause of the problem. Things to try
-1. Perhaps its the Tx logic, which you can disabled using `set listen_mode on` (or via the web)
-2. Perhaps the MQTT is failing which can be disabled with `set publish_time 0` or `set mqtt_enabled false`. (or via the web)
-3. Perhaps the UART low level code to read the signals from the circuit is causing interference. Run the ESP without any connection to the circuit and see if its more stable.
-
-Note, if the EMS-ESP restarts more than 10 times within a 60 second window of booting it is considered unstable and Serial mode will automatically be enabled to help debug the root cause. Typing `system` will show the number of restarts and the system health.
-
-If compiled with the `debug` target the firmware will capture the stack dump of a crash. Use `crash dump` to output the stack, copy this to a file in scripts/stackdmp.txt (you may need to clean up the formatting) and run the `analyze_stackdmp.py` file to see where in the code the crash occurred. You can also do a `system` which will tell you what caused the last crash. Try and reproduce and log an issue in the GitHub project page if you have a repeatable and reproducible case.
-
-To analyze stack dumps on OSX/Linux use: `% python scripts/decoder_linux.py -s -e .pio/build/debug/firmware_*_.elf scripts/stackdmp.txt`
-
-In extreme cases erase the ESP's flash with `pio run -t erase` which will wipe the firmware and the SPIFFs storage where all the EMS-ESP's settings are stored. Then upload the firmware again.
+2. Use `system` to see how many times it has restarted and what the exception cause was. Note, if the EMS-ESP restarts more than 10 times within a 60 second window of booting it is considered unstable and Serial mode will automatically be enabled to help debug the root cause. This will be shown in the system command too.
+3. Use Telnet to see what is happening and capture the logs.
+4. If compiled with the `debug` target the firmware will capture the stack dump of a crash. Use `crash dump` to output the stack, copy this to a file in scripts/stackdmp.txt (you may need to clean up the formatting) and run the `analyze_stackdmp.py` file to see where in the code the crash occurred.
 
 ### Tx is not working?
 
