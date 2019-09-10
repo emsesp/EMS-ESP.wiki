@@ -20,8 +20,9 @@ Try to isolate the root cause of the problem:
 1. Perhaps its the Tx logic, which can be disabled using `set listen_mode on` (or via the web). See next session below for Tx issues.
 2. Perhaps the MQTT is failing, which can be disabled with `set publish_time 0` or `set mqtt_enabled false` (or via the web).
 3. Perhaps the UART low level code to read the signals from the circuit is causing interference somewhere. Detach the ESP8266 from the circuit or gateway and start it without any of the GPIOs attached to see if it is any more stable.
-4. Check that the settings can be saved after a set command. Check with `set`
+4. Check that the settings can be saved after a set command. Check with `set`.
 5. Try wiping the ESP8266 and uploading again. Use `pio run -t erase`.
+6. Check you're using a genuine ESP8266 (like the Wemos D1 or Nodemcuv2). There have been reports of some esp8266 clones (noticeably from DO-IT) are problematic. 
 
 Things to also check:
 
