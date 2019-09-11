@@ -2,7 +2,7 @@ FAQ on common issues:
 
 ### Can't connect via WiFi to the EMS-ESP?
 
-The EMS-ESP is probably in Access Point mode. Look for a wifi ssid 'ems-esp', connect to this and open a browser to 'https://192.168.4.1'. If you have configured a WiFi client your router would have appointed an IP address via DHCP. You should be able to connect via https://ems-esp or https://ems-esp.local.
+The EMS-ESP is probably in Access Point mode. Look for a wifi SSID 'ems-esp', connect to this and open a browser to 'https://192.168.4.1'. If you have configured a WiFi client your router would have appointed an IP address via DHCP. You should be able to connect via https://ems-esp or https://ems-esp.local.
 
 If you're still unable to connect to the EMS-ESP, hook it up to the USB and open a serial monitor to the COM port to see what is happening. The serial output will always automatically be switched off when there is a connection to the EMS bus. To force it on at boot up, re-compile the code by adding `-DFORCE_SERIAL` to the `general_flags` in `platformio.ini`. Note make sure you re-compile without this flag when putting the EMS-ESP back into production use.
 
@@ -13,27 +13,28 @@ The on-board blue LED will flash if there is no connection with the EMS bus. If 
 1) The board is running in Serial mode. This will be shown in the telnet session and you can use `set serial off` to disable it or via the web interface.
 2) There is no Rx data coming in. The connection to the EMS bus (2-wires or the jack) is faulty or connected to the wrong GPIO pins on the ESP. Rx is D7 and Tx is D8.
 
-### ESP is un-stable and reboots frequently?
+### ESP is unstable and reboots frequently?
 
-Try to isolate the root cause of the problem:
+Try to isolate the root cause of the problem using some of the suggestions below
 
-1. Perhaps its the Tx logic, which can be disabled using `set listen_mode on` (or via the web). See next session below for Tx issues.
+1. Perhaps it's the Tx logic, which can be disabled using `set listen_mode on` (or via the web). See next session below for Tx issues.
 2. Perhaps the MQTT is failing, which can be disabled with `set publish_time 0` or `set mqtt_enabled false` (or via the web).
-3. Perhaps the UART low level code to read the signals from the circuit is causing interference somewhere. Detach the ESP8266 from the circuit or gateway and start it without any of the GPIOs attached to see if it is any more stable.
-4. Check that the settings can be saved after a set command. Check with `set`.
-5. Try wiping the ESP8266 and uploading again. Use `pio run -t erase`.
+3. Perhaps the UART low-level code to read the signals from the circuit is causing interference somewhere. Detach the ESP8266 from the circuit or gateway and start it without any of the GPIOs attached to see if it is any more stable.
+4. Check that the settings can be saved after a set command. Check with typing `set` into the telnet session.
+5. As a last resort try wiping the ESP8266 and uploading the firmware again. Use `pio run -t erase`.
 6. Check you're using a genuine ESP8266 (like the Wemos D1 or Nodemcuv2). There have been reports of some esp8266 clones (noticeably from DO-IT) are problematic. 
 
 Things to also check:
 
-1. If you have compiled the firmware yourself make sure you are using the latest libraries as the code is very sensitive to certain libraries. In PlatformIO do:
+1. Can you reproduce this using the precompiled firmware from the GitHub Releases page?
+2. If you have compiled the firmware yourself make sure you are using the latest libraries as the code is very sensitive to certain libraries. In PlatformIO do:
 ```
 pio init
 pio update
 pio upgrade
 ```
 2. Use `system` to see how many times it has restarted and what the exception cause was. Note, if the EMS-ESP restarts more than 10 times within a 60 second window of booting it is considered unstable and Serial mode will automatically be enabled to help debug the root cause. This will be shown in the system command too.
-3. Use Telnet to see what is happening and capture the logs.
+3. Turn off all web connections and only use Telnet to see what is happening and capture the logs and screenshots.
 4. If compiled with the `debug` target the firmware will capture the stack dump of a crash. Use `crash dump` to output the stack, copy this to a file in scripts/stackdmp.txt (you may need to clean up the formatting) and run the `analyze_stackdmp.py` file to see where in the code the crash occurred.
 
 ### Tx is not working?
@@ -48,8 +49,8 @@ A quick test is to manually send a command with verbose logging enabled, for exa
 
 will request the version details from the Device ID 0x10 (which is an RC30 thermostat). The 0x90 value is the target ID (0x10) with the 7th bit set. 
 
-Try a different Tx setting with `set tx_mode`. 1 is default, 2 works well for EMS+ and 3 is Junkers specific.
+Try a different Tx setting with `set tx_mode`. 1 is the default, 2 works well for EMS+ and 3 is Junkers specific.
 
 ### Still not working?
 
-Log a GitHub issue. Include as much details as you can about the environment and a copy of the `system` command output.
+Log a GitHub issue. Include as many details as you can about the environment and a copy of the `system` command output.
