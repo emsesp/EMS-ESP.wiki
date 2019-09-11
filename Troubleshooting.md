@@ -26,16 +26,16 @@ Try to isolate the root cause of the problem using some of the suggestions below
 
 Things to also check:
 
-1. Can you reproduce this using the precompiled firmware from the GitHub Releases page?
-2. If you have compiled the firmware yourself make sure you are using the latest libraries as the code is very sensitive to certain libraries. In PlatformIO do:
+*  Can you reproduce this using the precompiled firmware from the GitHub Releases page?
+* If you have compiled the firmware yourself make sure you are using the latest libraries as the code is very sensitive to certain libraries. In PlatformIO do:
 ```
 pio init
 pio update
 pio upgrade
 ```
-2. Use `system` to see how many times it has restarted and what the exception cause was. Note, if the EMS-ESP restarts more than 10 times within a 60 second window of booting it is considered unstable and Serial mode will automatically be enabled to help debug the root cause. This will be shown in the system command too.
-3. Turn off all web connections and only use Telnet to see what is happening and capture the logs and screenshots.
-4. If compiled with the `debug` target the firmware will capture the stack dump of a crash. Use `crash dump` to output the stack, copy this to a file in scripts/stackdmp.txt (you may need to clean up the formatting) and run the `analyze_stackdmp.py` file to see where in the code the crash occurred.
+* Use `system` to see how many times it has restarted and what the exception cause was. Note, if the EMS-ESP restarts more than 10 times within a 60 second window of booting it is considered unstable and Serial mode will automatically be enabled to help debug the root cause. This will be shown in the system command too.
+* Turn off all web connections and only use Telnet to see what is happening and capture the logs and screenshots.
+* If compiled with the `debug` target the firmware will capture the stack dump of a crash. Use `crash dump` to output the stack, copy this to a file in scripts/stackdmp.txt (you may need to clean up the formatting) and run the `analyze_stackdmp.py` file to see where in the code the crash occurred.
 
 ### Tx is not working?
 
