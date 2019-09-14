@@ -20,7 +20,7 @@ Acknowledgments and kudos to the following people who have open-sourced their pr
  **EMS Wiki** - A comprehensive [reference](https://emswiki.thefischer.net/doku.php?id=wiki:ems:telegramme) (in German) for the EMS bus which is a little outdated, not always 100% accurate and sadly no longer maintained.
 
 
-## Your Comments and Feedback
+## Please help
 
 Any comments, suggestions or code contributions are very welcome. Please post a GitHub issue.
 
