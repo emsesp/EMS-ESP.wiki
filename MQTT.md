@@ -1,4 +1,6 @@
-The boiler data is collected and sent as a single JSON object to MQTT TOPIC `home/ems-esp/boiler_data`. The `home` prefix to the topic can be customized via MQTT_BASE in the `my_config.h`. A hash is generated to determine if the payload has changed, otherwise it will not be sent.
+The boiler data is collected and sent as a single JSON object to MQTT TOPIC `home/ems-esp/boiler_data`. The `home` prefix to the topic can be customized via MQTT_BASE in the `my_config.h`.
+
+A hash is always generated to determine if the payload has changed, otherwise it will not be sent. This is done to prevent sending MQTT on every incoming telegram.
 
 An example payload for the boiler data looks like:
 
@@ -27,6 +29,9 @@ These incoming MQTT topics are currently supported:
 
 For example to change the thermostat set temperature to 20 degrees send the value `20` as the payload to the topic `home/ems-esp/thermostat_cmd_temp`.
 
-If MQTT is not used use an empty host name. Issuing the command 'set mqtt_host' will also remove it.
+To see which MQTT topics the EMS-ESP is subscribed too use the command `mqttlog`. This will also show the recent topics and payloads the system has published.
 
-Some home automation systems such as Domoticz and OpenHab have special formats for their MQTT messages so I would advise to use [node-red](https://nodered.org/) as a parser like in [this example](https://www.domoticz.com/forum/download/file.php?id=18977&sid=67d048f1b4c8833822175eac6b55ecff).
+## Supporting multiple Heating Circuits
+
+When using more than 1 heating circuit with a thermometer, suffix the Heating Circuit (1 to 4) at the end of the topic name. For example `thermostat_cmd_temp1`
+
