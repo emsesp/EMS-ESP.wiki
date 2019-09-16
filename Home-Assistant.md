@@ -9,14 +9,13 @@ and the alerts on an iOS/Android device using PushBullet, PushOver or any notifi
 You can find the .yaml configuration files under `doc/ha`. See also this [HA forum post](https://community.home-assistant.io/t/thermostat-and-boiler-controller-for-ems-based-boilers-nefit-buderus-bosch-using-esp/53382). Make sure you include the .yaml files from your `configuration.yaml` file like
 
 ```
-script: !include scripts.yaml
-sensor: !include sensors.yaml
-switch: !include switches.yaml
+script: !include script.yaml
+sensor: !include sensor.yaml
+switch: !include switch.yaml
 notify: !include notify.yaml
 climate: !include climate.yaml
-automation: !include automations.yaml
+automation: !include automation.yaml
 binary_sensor: !include binary_sensor.yaml
-customize: !include customize.yaml
 ```
 
 ## Supporting multiple heating circuits with a thermostat
