@@ -53,7 +53,7 @@ A pre-baked firmware for the Wemos D1 mini is available in the GitHub [releases]
  `wget https://github.com/proddy/EMS-ESP/releases/latest/download/firmware_*.bin`
 - `esptool -p COM3 write_flash 0x00000 firmware_d1_mini.bin` (use COM* for windows, /dev/tty* for Linux/OSX)
 
-The ESP8266 will start in Access Point (AP) mode which you can connect using a WiFi enabled laptop/tablet/phone to the SSID **ems-esp** and then open the URL http://ems-esp or http://192.168.4.1 to set the wifi and mqtt settings.
+The ESP8266 will start in Access Point (AP) mode which you can connect using a WiFi enabled laptop/tablet/phone to the SSID **ems-esp** and then open the URL http://ems-esp or http://192.168.4.1 to set the wifi and mqtt settings. The default web password is **admin**. 
 
 **For upgrading via OTA (Over The Air):**
 
