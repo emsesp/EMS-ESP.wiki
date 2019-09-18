@@ -15,27 +15,26 @@ The on-board blue LED will flash if there is no connection with the EMS bus. If 
 
 ### ESP is unstable and reboots frequently?
 
-Try to isolate the root cause of the problem using some of the suggestions below
+Well, that sucks. Sorry! 
 
-1. Perhaps it's the Tx logic, which can be disabled using `set listen_mode on` (or via the web). See next session below for Tx issues.
-2. Perhaps the MQTT is failing, which can be disabled with `set publish_time 0` or `set mqtt_enabled false` (or via the web).
-3. Perhaps the UART low-level code to read the signals from the circuit is causing interference somewhere. Detach the ESP8266 from the circuit (or gateway module) and start it without any of the GPIOs attached to see if it is any more stable.
-4. Check that the settings can be saved after a set command. Check with typing `set` into the telnet session.
-5. Check you're using a genuine ESP8266 (like the Wemos D1 or Nodemcuv2). There have been reports of some esp8266 clones (noticeably from DO-IT) which are problematic. See this message from [bbqkees](https://github.com/proddy/EMS-ESP/issues/173#issuecomment-528791079).
+Here are some first things to check
 
-Things to also check:
+* Check you're using a genuine ESP8266 (like the Wemos D1 or Nodemcuv2). There have been reports of some esp8266 clones (noticeably from DO-IT) which are problematic. See this message from [bbqkees](https://github.com/proddy/EMS-ESP/issues/173#issuecomment-528791079).
+* Check that the settings can be saved after a set command. Check with typing `set` into the telnet session.
+* If you compiled the firmware yourself
+ - Check if you can you reproduce this using the precompiled firmware from the GitHub Releases page
+ - Check that your `platformio.ini` file is up-to-date with the example one provided
+ - Check that your platformio environment up-to-date with the latest libraries
+* Did it work before, in an earlier version. Report back which one.
 
-* Can you reproduce this using the precompiled firmware from the GitHub Releases page?
-* Was the problem introduced after an upgrade to a newer firmware build?
-* If you have compiled the firmware yourself make sure you are using the latest libraries as the code is very sensitive to certain libraries. In PlatformIO do:
-```
-pio init
-pio update
-pio upgrade
-```
-* Use `system` to see how many times it has restarted and what the exception cause was. Note, if the EMS-ESP restarts more than 10 times within a 60 second window of booting it is considered unstable and Serial mode will automatically be enabled to help debug the root cause. This will be shown in the system command too.
-* Turn off all web connections and only use Telnet to see what is happening and capture the logs and screenshots.
+Then try the following to isolate the root cause of the problem:
+
+* Use `system` to see how many times it has restarted and what the exception cause was. Note, if the EMS-ESP restarts more than 10 times within a 60-second window of booting it is considered unstable and Serial mode will automatically be enabled to help debug the root cause. This will be shown in the system command too.
+* Don't use the web interface, only the Telnet with logging off (`set log n`). Does it still fail? Then try with logging on and see where it fails. Capture the logs and screenshots.
 * If compiled with the `debug` target the firmware will capture the stack dump of a crash. Use `crash dump` to output the stack, copy this to a file in scripts/stackdmp.txt (you may need to clean up the formatting) and run the `analyze_stackdmp.py` file to see where in the code the crash occurred.
+* Perhaps it's the Tx logic, which can be disabled using `set listen_mode on` (or via the web). See next session below for Tx issues.
+* Perhaps the MQTT is failing, which can be disabled with `set publish_time 0` or `set mqtt_enabled false` (or via the web).
+* Perhaps the UART low-level code to read the signals from the circuit is causing interference somewhere. Detach the ESP8266 from the circuit (or gateway module) and start it without any of the GPIOs attached to see if it is any more stable.
 * As a last resort try wiping the ESP8266 and uploading the firmware again. Use `pio run -t erase`.
 
 ### Tx is not working?
