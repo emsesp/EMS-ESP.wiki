@@ -7,6 +7,7 @@
 * [Running and Monitoring](Running-and-monitoring)
 * [Supported ESP Devices](supported-esp-hardware)
 * [Supported EMS Devices](supported-ems-devices)
+* [Adding external temperature sensors](adding-external-temperature-sensors)
 * [Troubleshooting](Troubleshooting)
 
 ### The EMS protocol
