@@ -35,3 +35,10 @@ To see which MQTT topics the EMS-ESP is subscribed too use the command `mqttlog`
 
 When using more than 1 heating circuit with a thermometer, suffix the Heating Circuit (1 to 4) at the end of the topic name. For example `thermostat_cmd_temp1`
 
+## External temperature sensors
+
+If you have Dallas sensors attached, the values will be sent as a single payload to the MQTT topic **sensors** with JSON key/value string with _key_ **temp_<sensor number>** and value the floating point temperature values.
+
+
+
+
