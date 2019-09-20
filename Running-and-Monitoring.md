@@ -24,13 +24,14 @@ To see the current stats and collected values type 'info'. Note it is normal beh
 
 The Telnet code handles continuous motioning of key strokes, which is useful when monitoring a stream of incoming telegrams and issuing commands at the same time. If you're using puTTY then this will be need to be enabled. I suggest the following settings:
 
+```
 Terminal->Local line editing->Force off
 Terminal->Bell->None
 Window->Columns: 180
 Window->Rows: 70
 Window->Lines of scrollback: 5000
 Window->Appearance->Font quality: Antialiased
-
+```
 
 
 
