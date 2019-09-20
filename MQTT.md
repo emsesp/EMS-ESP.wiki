@@ -31,6 +31,40 @@ For example to change the thermostat set temperature to 20 degrees send the valu
 
 To see which MQTT topics the EMS-ESP is subscribed too use the command `mqttlog`. This will also show the recent topics and payloads the system has published.
 
+## Monitoring the MQTT
+
+Use the telnet command `mqttlog` to show which topics are being subscribed too and what the latest published topics and payloads are.
+
+```
+mqttlog
+MQTT publish log:
+  Topic:start Payload:start
+  Topic:shower_timer Payload:0
+  Topic:shower_alert Payload:0
+  Topic:boiler_data Payload:{"wWComfort":"Hot","wWSelTemp":55,"selFlowTemp":5,"selBurnPow":0,"curBurnPow":0,"pumpMod":0,"wWCurTmp":50.3,"wWCurFlow":0,"curFlowTemp":53.6,"retTemp":53.2,"sysPress":1.7,"boilTemp":55,"wWActivated":"on","burnGas":"off","heatPmp":"off","fanWork":"off","ignWork":"off","wWCirc":"off","wWHeat":"on","burnStarts":227170,"burnWorkMin":367173,"heatWorkMin":294084,"ServiceCode":"0H","ServiceCodeNumber":203}
+  Topic:tapwater_active Payload:0
+  Topic:heating_active Payload:0
+  Topic:thermostat_data Payload:{"thermostat_hc":"1","thermostat_seltemp":20.5,"thermostat_currtemp":20.5,"thermostat_mode":"auto"}
+  Topic:showertime Payload:5 minutes and 59 seconds
+
+MQTT subscribe log:
+  Topic:home/ems-esp/restart
+  Topic:home/ems-esp/start
+  Topic:home/ems-esp/thermostat_cmd_temp
+  Topic:home/ems-esp/thermostat_cmd_mode
+  Topic:home/ems-esp/thermostat_cmd_hc
+  Topic:home/ems-esp/thermostat_daytemp
+  Topic:home/ems-esp/thermostat_nighttemp
+  Topic:home/ems-esp/thermostat_holidayttemp
+  Topic:home/ems-esp/boiler_cmd_wwactivated
+  Topic:home/ems-esp/boiler_cmd_wwtemp
+  Topic:home/ems-esp/boiler_cmd_comfort
+  Topic:home/ems-esp/boiler_cmd_flowtemp
+  Topic:home/ems-esp/shower_timer
+  Topic:home/ems-esp/shower_alert
+  Topic:home/ems-esp/shower_coldshot                                                                                                                                                                                                     
+```
+
 ## Supporting multiple Heating Circuits
 
 When using more than 1 heating circuit with a thermometer, suffix the Heating Circuit (1 to 4) at the end of the topic name. For example `thermostat_cmd_temp1`
