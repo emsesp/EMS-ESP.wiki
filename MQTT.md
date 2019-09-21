@@ -65,6 +65,8 @@ MQTT subscribe log:
   Topic:home/ems-esp/shower_coldshot                                                                                                                                                                                                     
 ```
 
+One of my favourite apps for monitoring MQTT is [MQTT Explorer](http://mqtt-explorer.com/). Check it out. 
+
 ## Supporting multiple Heating Circuits
 
 When using more than 1 heating circuit with a thermometer, suffix the Heating Circuit (1 to 4) at the end of the topic name. For example `thermostat_cmd_temp1`
