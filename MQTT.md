@@ -69,7 +69,16 @@ One of my favourite apps for monitoring MQTT is [MQTT Explorer](http://mqtt-expl
 
 ## Supporting multiple Heating Circuits
 
-When using more than 1 heating circuit with a thermometer, suffix the Heating Circuit (1 to 4) at the end of the topic name. For example `thermostat_cmd_temp1`
+When using more than 1 heating circuit with a thermometer, suffix the topics with the Heating Circuit number (1 to 4). For example:
+
+```
+   mode_state_topic: "home/ems-esp/thermostat_data2"
+   current_temperature_topic: "home/ems-esp/thermostat_data2"
+   temperature_state_topic: "home/ems-esp/thermostat_data2"
+
+   temperature_command_topic: "home/ems-esp/thermostat_cmd_temp2"
+   mode_command_topic: "home/ems-esp/thermostat_cmd_mode2"
+```
 
 ## External temperature sensors
 
