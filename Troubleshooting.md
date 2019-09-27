@@ -54,3 +54,4 @@ Try a different Tx setting with `set tx_mode`. 1 is the default, 2 works well fo
 ### Still not working?
 
 Log a GitHub issue. Include as many details as you can about the environment and a copy of the `system` command output.
+Or talk to some of the users and developers on https://gitter.im/EMS-ESP/community
