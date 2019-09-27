@@ -41,4 +41,22 @@ in auto day mode:
  10 0B 48 00   04 03 00 00 EB 00 00 00 00 00 00 00 00 11 05 00
 ```
 
+deciphering each data element from 0 to 15
+
+| data #n | description | format | notes | 
+| - | - | - | - |
+| 0 | settings1 | 1 byte as a bit mask | bit 2 is automatic mode, bit 7 is manual mode, bit 5 is holiday mode | doesn't seem to make sense? |
+| 1 | settings2 | 1 byte as a bit mask | bit 0 if in summer mode, bit 1 if in daytime | needs verifying |
+| 2 | setpoint room temperature | 1 byte * 2 | |
+| 3 + 4 | current room temperature | 2 bytes * 10 | has value 0x7D00 if switched off |
+| 13 | switch state | 1 byte as a bit mask | always 11? |
+| 14 | calculate setpoint flow temperature | 1 byte | this looks wrong |
+| 15 | settings3 | 1 byte as a bit mask | we see two values 0 and 4 |
+ 
+Questions: 
+
+* how to determine if a heating circuit is not active? Check for data #14 if its 0 ?
+* when to ignore the setpoint temperature being 0? This depends on the bit masks in data #1 and #2 somehow
+* data #0 is sometimes 04 (b0100) always with data#1 being 3 (b0011). This means DWH priority is set and daytime mode, according to https://emswiki.thefischer.net/doku.php?id=wiki:ems:telegramme#wwbetriebsart. Is this correct since one of the examples we're in nightmode?
+
 
