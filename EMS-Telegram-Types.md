@@ -20,6 +20,7 @@ These are EMS1.0 type broadcasted from an RC35 compatible thermostat (typically 
 
 Examples:
 ```
+ < header  >  < 1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16> (data block)
  10 0B 3E 00   00 00 00 7D 00 00 00 00 00 00 00 00 00 11 05 04
  10 00 48 00   00 00 00 00 E4 00 00 00 00 00 00 00 00 11 05 04
  10 0B 52 00   00 00 00 00 00 00 00 00 00 00 00 00 00 11 00 00
