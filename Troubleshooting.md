@@ -1,5 +1,9 @@
 FAQ on common issues:
 
+### Web is showing blank pages after logging in
+
+Currently the EMS-ESP web interface does not work with Safari due to a web sockets authentication error. Try using another browser like Chrome or Firefox until the issue has been resolved.
+
 ### Can't connect via WiFi to the EMS-ESP?
 
 The EMS-ESP is probably in Access Point mode. Look for a wifi SSID 'ems-esp', connect to this and open a browser to 'https://192.168.4.1'. If you have configured a WiFi client your router would have appointed an IP address via DHCP. You should be able to connect via https://ems-esp or https://ems-esp.local.
