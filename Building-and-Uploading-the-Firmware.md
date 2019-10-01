@@ -9,7 +9,6 @@ This requires PlatformIO.
 - Restart the PC (if using Windows) to apply the new PATH settings. It should now detect Git
 - Install the VSC extension "PlatformIO IDE"
 - Git clone this repo with "git clone" from the command palette and using the URL https://github.com/proddy/EMS-ESP.git
-- Create a `platformio.ini` based on the `platformio.ini-example` making the necessary changes for your board type. Also decide between debug or release.
 - Install NodeJS version 10 from [here](https://nodejs.org/en/download/)
 - Test if Node is installed correctly by `node --version` 
 - Install the gulp module in the `tools/webfilesbuilder` folder with:
