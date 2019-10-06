@@ -16,9 +16,15 @@ This requires PlatformIO.
 cd tools/webfilesbuilder
 npm install
 ```
-(ignore any deprecation warnings as the gulp file is still based on the old version 3 format.)
+(ignore any warnings)
 - Check you can build the web files by typing `gulp` or `node .\node_modules\gulp\bin\gulp.js`. Do this command from within the `webfilesbuilder` folder.
 - Finally use the build targets in PlatformIO's side bar or the buttons in the bottom bar to build & upload
+
+If you seeing fatal errors in the npm install and came from an earlier build then you'll may need to refresh the library, like
+1. Remove the local `node_modules` & `package-lock.json`
+2. Clean npm cache by `npm cache verify`
+3. Update the global npm by `sudo npm i -g npm`
+4. Reinstall the local `node_modules` by `npm i`
 
 ### On Ubuntu using Command Line Interface:
 
@@ -36,7 +42,7 @@ npm install
 If you plan to make changes to the web (css/html/js) you can simulate the front-end by installing the npm modules in the wsemulator folder:
 ```
 cd tools\wsemulator
-npm install --only=dev
+npm install
 ```
 for the first time and then using the `run` script to start it. e.g. `./run` or `./run.sh` just `run` depending on the OS.
 The password for the web admin user is **neo**.
