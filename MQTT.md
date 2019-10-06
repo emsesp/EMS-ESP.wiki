@@ -14,8 +14,8 @@ These incoming MQTT topics are currently supported:
 
 | Topic               | ID as defined in my_config.h         | Payload                | Description                              |
 | ------------------- | ------------------------- | ---------------------- | ---------------------------------------- |
-| thermostat_cmd_temp | TOPIC_THERMOSTAT_CMD_TEMP | temperature as a float | sets the thermostat current setpoint     |
-| thermostat_cmd_mode | TOPIC_THERMOSTAT_CMD_MODE | auto, day, night       | sets the thermostat mode                 |
+| thermostat_cmd_tempN | TOPIC_THERMOSTAT_CMD_TEMP | temperature as a float | sets the thermostat current setpoint     |
+| thermostat_cmd_modeN | TOPIC_THERMOSTAT_CMD_MODE | auto, day, night       | sets the thermostat mode                 |
 | wwactivated         | TOPIC_BOILER_WWACTIVATED  | 0 or 1                 | turns boiler warm water on/off (not tap) |
 | boiler_cmd_wwtemp   | TOPIC_BOILER_CMD_WWTEMP   | temperature as a float | sets the boiler wwtemp  |
 | boiler_cmd_flowtemp   | TOPIC_BOILER_CMD_FLOWTEMP   | temperature as a float | sets the boiler flowtemp |
@@ -44,15 +44,14 @@ MQTT publish log:
   Topic:boiler_data Payload:{"wWComfort":"Hot","wWSelTemp":55,"selFlowTemp":5,"selBurnPow":0,"curBurnPow":0,"pumpMod":0,"wWCurTmp":50.3,"wWCurFlow":0,"curFlowTemp":53.6,"retTemp":53.2,"sysPress":1.7,"boilTemp":55,"wWActivated":"on","burnGas":"off","heatPmp":"off","fanWork":"off","ignWork":"off","wWCirc":"off","wWHeat":"on","burnStarts":227170,"burnWorkMin":367173,"heatWorkMin":294084,"ServiceCode":"0H","ServiceCodeNumber":203}
   Topic:tapwater_active Payload:0
   Topic:heating_active Payload:0
-  Topic:thermostat_data Payload:{"thermostat_hc":"1","thermostat_seltemp":20.5,"thermostat_currtemp":20.5,"thermostat_mode":"auto"}
+  Topic:thermostat_data1 Payload:{"thermostat_seltemp":20.5,"thermostat_currtemp":20.5,"thermostat_mode":"auto"}
   Topic:showertime Payload:5 minutes and 59 seconds
 
 MQTT subscribe log:
   Topic:home/ems-esp/restart
   Topic:home/ems-esp/start
-  Topic:home/ems-esp/thermostat_cmd_temp
-  Topic:home/ems-esp/thermostat_cmd_mode
-  Topic:home/ems-esp/thermostat_cmd_hc
+  Topic:home/ems-esp/thermostat_cmd_temp1
+  Topic:home/ems-esp/thermostat_cmd_mode1
   Topic:home/ems-esp/thermostat_daytemp
   Topic:home/ems-esp/thermostat_nighttemp
   Topic:home/ems-esp/thermostat_holidayttemp
@@ -65,7 +64,7 @@ MQTT subscribe log:
   Topic:home/ems-esp/shower_coldshot                                                                                                                                                                                                     
 ```
 
-One of my favourite apps for monitoring MQTT is [MQTT Explorer](http://mqtt-explorer.com/). Check it out. 
+One of my favourite apps for monitoring MQTT is [MQTT Explorer](http://mqtt-explorer.com/).
 
 ## Supporting multiple Heating Circuits
 
