@@ -1,8 +1,18 @@
-FAQ on common issues:
+# FAQ on common issues
 
-### Web is showing blank pages after logging in
+### Web is showing blank pages after logging in?
 
-Currently the EMS-ESP web interface does not work with Safari due to a web sockets authentication error. Try using another browser like Chrome or Firefox until the issue has been resolved.
+Due to an issue in how web socket authentication is support in some browsers, the web interface will currently not work with
+* Safari
+* Any browser on an iOS or iPadOS (so iPhones and iPads)
+
+and the Dashboard will show as empty page.
+  
+Try using another browser like Chrome or Firefox until the issue has been resolved in the 3rd party library. See [here](https://github.com/me-no-dev/ESPAsyncWebServer/issues/575).
+
+### Web is slow or not responding?
+
+Check that you have compiled the firmware with the correct ESP8266 board. In PlatformIO look for `board =` in the `[env]` section. There are noticeable differences between flash chips on certain branded and clone ESP8266 development boards. Best let PlatformIO figure out which one to use (e.g. dio, dout, qio).
 
 ### Can't connect via WiFi to the EMS-ESP?
 
@@ -17,9 +27,9 @@ The on-board blue LED will flash if there is no connection with the EMS bus. If 
 1) The board is running in Serial mode. This will be shown in the telnet session and you can use `set serial off` to disable it or via the web interface.
 2) There is no Rx data coming in. The connection to the EMS bus (2-wires or the jack) is faulty or connected to the wrong GPIO pins on the ESP. Rx is D7 and Tx is D8.
 
-### ESP is unstable and reboots frequently?
+### ESP is unstable and frequently reboots?
 
-Well, that sucks. Sorry! 
+Well, that sucks. Sorry!
 
 Here are some first things to check
 
@@ -41,7 +51,7 @@ Then try the following to isolate the root cause of the problem:
 * Perhaps the UART low-level code to read the signals from the circuit is causing interference somewhere. Detach the ESP8266 from the circuit (or gateway module) and start it without any of the GPIOs attached to see if it is any more stable.
 * As a last resort try wiping the ESP8266 and uploading the firmware again. Use `pio run -t erase`.
 
-### Tx is not working?
+### Tx not working?
 
 Make sure 'listen_mode' is not on as this disables and writing to the EMS bus (called Tx). Verify this with the `set` command.
 
