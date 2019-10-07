@@ -4,11 +4,11 @@
 
 Due to an issue in how web socket authentication is support in some browsers, the web interface will currently not work with
 * Safari
-* Any browser on an iOS or iPadOS (so iPhones and iPads)
+* Any browser on an iOS or iPadOS device (so iPhones and iPads)
 
 and the Dashboard will show as empty page.
   
-Try using another browser like Chrome or Firefox until the issue has been resolved in the 3rd party library. See [here](https://github.com/me-no-dev/ESPAsyncWebServer/issues/575) and [here](https://bugs.webkit.org/show_bug.cgi?id=80362) for details on the bug.
+A workaround is to use another browser like Chrome or Firefox until the issue has been resolved in the 3rd party library. See [here](https://github.com/me-no-dev/ESPAsyncWebServer/issues/575) and [here](https://bugs.webkit.org/show_bug.cgi?id=80362) for further details on the bug.
 
 ### Web is slow or not responding?
 
