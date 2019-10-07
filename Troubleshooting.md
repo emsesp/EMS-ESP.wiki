@@ -8,7 +8,7 @@ Due to an issue in how web socket authentication is support in some browsers, th
 
 and the Dashboard will show as empty page.
   
-Try using another browser like Chrome or Firefox until the issue has been resolved in the 3rd party library. See [here](https://github.com/me-no-dev/ESPAsyncWebServer/issues/575).
+Try using another browser like Chrome or Firefox until the issue has been resolved in the 3rd party library. See [here](https://github.com/me-no-dev/ESPAsyncWebServer/issues/575) and [here](https://bugs.webkit.org/show_bug.cgi?id=80362) for details on the bug.
 
 ### Web is slow or not responding?
 
