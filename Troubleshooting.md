@@ -53,20 +53,20 @@ Then try the following to isolate the root cause of the problem:
 
 ### Tx not working?
 
-Make sure 'listen_mode' is not on as this disables and writing to the EMS bus (called Tx). Verify this with the `set` command.
+First make sure 'listen_mode' is not on as this disables writing to the EMS bus (called Tx). Verify this with the `set` command.
 
-A quick test is to manually send a command with verbose logging enabled, for example with
+A quick test is to manually send a command with verbose logging enabled, for example this will request the version information from the boiler on Device ID 0x08:
 
 ```
 log v
-send 0B 88 02 00 20 (send 8B 88 02 00 20 for Junkers)
+send 0B 88 02 00 20
 ```
 
-which will request the version details from the Device ID 0x08 which is a Boiler.
+Note for Junkers use `send 8B 88 02 00 20`
 
-Try a different Tx setting with `set tx_mode`. 1 is the default, 2 works well for EMS+ and 3 is Junkers specific.
+Then try a different Tx setting with `set tx_mode`. 1 is the default, 2 works well for EMS+ and 3 is Junkers specific. With some Bosch devices 2 works better.
 
-If you see errors in the telnet like `** Warning, we missed the bus - Rx non-idle!` and have other components using the +5V power line of the ESP8266 (e.g. an external Dallas sensor) then it may be causing noise on the line.
+If you see errors pop up in the Telnet session like `** Warning, we missed the bus - Rx non-idle!` and have other components using the +5V power line of the ESP8266 (for example external sensors) then disconnect and try again and this may be causing noise on the line.
 
 ### Still not working?
 
