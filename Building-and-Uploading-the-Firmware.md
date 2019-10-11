@@ -14,17 +14,17 @@ This requires PlatformIO.
 - Install the gulp module in the `tools/webfilesbuilder` folder with:
 ```
 cd tools/webfilesbuilder
-npm install
+npm ci
 ```
 (ignore any warnings)
 - Check you can build the web files by typing `gulp` or `node .\node_modules\gulp\bin\gulp.js`. Do this command from within the `webfilesbuilder` folder.
 - Finally use the build targets in PlatformIO's side bar or the buttons in the bottom bar to build & upload
 
 If you seeing fatal errors in the npm install and came from an earlier build then you'll may need to refresh the library, like
-1. Remove the local `node_modules` & `package-lock.json`
+1. Remove the local `node_modules`
 2. Clean npm cache by `npm cache verify`
-3. Update the global npm by `sudo npm i -g npm`
-4. Reinstall the local `node_modules` by `npm i`
+3. Update the global npm by `sudo npm ci -g npm`
+4. Reinstall the local `node_modules` by `npm ci`
 
 ### On Ubuntu using Command Line Interface:
 
@@ -32,7 +32,6 @@ If you seeing fatal errors in the npm install and came from an earlier build the
 - Install PlatformIO (see  https://docs.platformio.org/en/latest/installation.html): `% python -c "$(curl -fsSL https://raw.githubusercontent.com/platformio/platformio/develop/scripts/get-platformio.py)"`
 - Edit `~/.profile` and add: `export PATH=$PATH:~/.platformio/penv/bin` to the end, then `exit`, and start a new shell
 - Grab the EMS-ESP code: `git clone https://github.com/proddy/EMS-ESP.git`
-- Create your own platformio.ini file: `cp platformio.ini-example platformio.ini`
 - Install NodeJS and Gulp as shown above
 - Build the firmware: `pio run`
 - Upload to firmware: `pio run -t upload`
@@ -42,7 +41,7 @@ If you seeing fatal errors in the npm install and came from an earlier build the
 If you plan to make changes to the web (css/html/js) you can simulate the front-end by installing the npm modules in the wsemulator folder:
 ```
 cd tools\wsemulator
-npm install
+npm ci
 ```
 for the first time and then using the `run` script to start it. e.g. `./run` or `./run.sh` just `run` depending on the OS.
 The password for the web admin user is **neo**.
