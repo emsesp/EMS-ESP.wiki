@@ -9,7 +9,7 @@ This requires PlatformIO.
 - Restart the PC (if using Windows) to apply the new PATH settings. It should now detect Git
 - Install the VSC extension "PlatformIO IDE"
 - Git clone this repo with "git clone" from the command palette and using the URL https://github.com/proddy/EMS-ESP.git
-- Install NodeJS from [here](https://nodejs.org/en/download/). If you're on Ubuntu quick instructions can be found [here](https://tecadmin.net/install-latest-nodejs-npm-on-ubuntu/).
+- Install NodeJS from [here](https://nodejs.org/en/download/).
 - Test if Node is installed correctly by `node --version` (both v10 and v12 are ok)
 - Install the modules in the `tools/webfilesbuilder` folder with:
 ```
@@ -31,7 +31,7 @@ If you seeing fatal errors in the npm install and came from an earlier build the
 - Install PlatformIO (see  https://docs.platformio.org/en/latest/installation.html): `% python -c "$(curl -fsSL https://raw.githubusercontent.com/platformio/platformio/develop/scripts/get-platformio.py)"`
 - Edit `~/.profile` and add: `export PATH=$PATH:~/.platformio/penv/bin` to the end, then `exit`, and start a new shell
 - Grab the EMS-ESP code: `git clone https://github.com/proddy/EMS-ESP.git`
-- Install NodeJS and Gulp as shown above
+- Install NodeJS. See[here](https://tecadmin.net/install-latest-nodejs-npm-on-ubuntu/).
 - Build the firmware: `pio run`
 - Upload to firmware: `pio run -t upload`
 
