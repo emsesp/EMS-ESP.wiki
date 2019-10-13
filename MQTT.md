@@ -1,3 +1,12 @@
+## MQTT configuration
+
+The QOS (Quality Of Service) is configurable within telnet (`mqtt_qos`) and WebUI. Valid options are At most once (0)
+At least once (1) and Exactly once (2).
+
+Likewise the Keep Alive (`mqtt_keepalive`) can be set. Keep alive ensures that the connection between the broker and client is still open and that the broker and the client are aware of being connected. This value is the number of seconds before giving up on a response and set to 60 as default.
+
+More information on MQTT can be found at [HiveMQ](https://www.hivemq.com/tags/mqtt-essentials/).
+
 ## MQTT topics
 
 Note, *all* topics are prefixed with `[base]`/[`host name`]/ where both `base` and `host name` are configurable in the Web UI.  The default is `home/ems-esp/`.
