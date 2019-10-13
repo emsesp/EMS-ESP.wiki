@@ -32,11 +32,11 @@ EMS-ESP subscribes to the following topics used to send commands to the device:
 | `start` | this is the MQTT will and testament messages back from the broker | `online` or `offline` | `offline` |
 | `restart` | restarts the ESP | | |
 | `thermostat_cmd_temp<n>` | sets the thermostat current setpoint temperature to the Heating Circuit `n` (1-4) | temperature value as a float | `20.8` |
-| `thermostat_cmd_mode<n>` | sets the thermostat current mode to the Heating Circuit `n` (1-4) |1=auto, day, night| `1` |
+| `thermostat_cmd_mode<n>` | sets the thermostat current mode to the Heating Circuit `n` (1-4) |auto, day, night, off, manual | `auto` |
 | `thermostat_cmd` | send a generic command to control the thermostat | * `nightemp` * `daytemp` *`holidaytemp` | `daytemp 22` |
 | `shower_data` | for setting the shower timer or alert toggle | JSON as `{"timer|alert":"0|1"}` | `{"timer":"1"}` |
 | `generic_cmd` | for sending a command to the EMS-ESP, e.g. sending a shot of cold water | `coldshot` | `coldshot` |
-| `boiler_cmd` | for sending generic command to control the Boiler | * `comfort [hot|comfort|intelligent]` *`flowtemp <temp>` | `flowtemp 55` |
+| `boiler_cmd` | for sending generic command to control the Boiler | JSON `{"cmd":<command>,"data":<value>` with `command` being `comfort` and `data` = `[hot,comfort,intelligent]` or `flowtemp` with `data` being the desired temperature | `{"cmd":"flowtemp",data:55}` |
 | `boiler_cmd_wwactivated` | for receiving boiler controls from a HA HVAC component | `"1"` or `"0"` | `"1"` |
 | `boiler_cmd_wwtemp` | for receiving boiler temperature setting from a HA HVAC component | the temperature value | `60` |
 
