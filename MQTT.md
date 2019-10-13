@@ -1,88 +1,78 @@
-The boiler data is collected and sent as a single JSON object to MQTT TOPIC `home/ems-esp/boiler_data`. The `home` prefix to the topic can be customized via MQTT_BASE in the `my_config.h`.
+## MQTT topics
 
-A hash is always generated to determine if the payload has changed, otherwise it will not be sent. This is done to prevent sending MQTT on every incoming telegram.
+Note, *all* topics are prefixed with `[base]`/[`host name`]/ where both `base` and `host name` are configurable in the Web UI.  The default is `home/ems-esp/`.
 
-An example payload for the boiler data looks like:
+If you want to configure the topic names, these can be changed in the file `src/my_config.h`.
 
-`{"wWComfort":"Hot","wWSelTemp":60,"selFlowTemp":5,"selBurnPow":0,"curBurnPow":0,"pumpMod":0,"wWCurTmp":35.5,"wWCurFlow":0,"curFlowTemp":46.6,"retTemp":41.2,"sysPress":1.8,"boilTemp":49.7,"wWActivated":"on","burnGas":"off","heatPmp":"off","fanWork":"off","ignWork":"off","wWCirc":"off","wWHeat":"on","ServiceCode":"0H","ServiceCodeNumber":203}`
+## Which data is getting published?
 
-Similarly the thermostat values are also sent as a JSON package with the topic `home/ems-esp/thermostat_data` along with the current mode, room temperature, set temperature and which heating circuit is selected:
+All the key information from each of the EMS devices connected (Boilers, Thermostats, Solar Modules etc) are sent periodically on a single MQTT topic. The frequency of these publishes can be adjusted by the `publish_time` parameter which is set to 2 minutes (120 seconds) as default. If the data in the payload has not changed since the last publish, it is ignored.
 
-`{"thermostat_hc":"1","thermostat_seltemp":20.5,"thermostat_currtemp":22.4,"thermostat_mode":"auto"}`
+The table below shows examples of the topics being published:
 
-These incoming MQTT topics are currently supported:
-
-| Topic               | ID as defined in my_config.h         | Payload                | Description                              |
+| Topic               | Description         | Payload Example |
 | ------------------- | ------------------------- | ---------------------- | ---------------------------------------- |
-| thermostat_cmd_tempN | TOPIC_THERMOSTAT_CMD_TEMP | temperature as a float | sets the thermostat current setpoint     |
-| thermostat_cmd_modeN | TOPIC_THERMOSTAT_CMD_MODE | auto, day, night       | sets the thermostat mode                 |
-| wwactivated         | TOPIC_BOILER_WWACTIVATED  | 0 or 1                 | turns boiler warm water on/off (not tap) |
-| boiler_cmd_wwtemp   | TOPIC_BOILER_CMD_WWTEMP   | temperature as a float | sets the boiler wwtemp  |
-| boiler_cmd_flowtemp   | TOPIC_BOILER_CMD_FLOWTEMP   | temperature as a float | sets the boiler flowtemp |
-| thermostat_cmd_hc | TOPIC_THERMOSTAT_CMD_HC | 1, 2, 3 | choose which heating circuit | 
-| thermostat_nighttemp | TOPIC_THERMOSTAT_CMD_NIGHTTEMP | temperature as float | sets the night temperature |
-| thermostat_daytemp | TOPIC_THERMOSTAT_CMD_DAYTEMP | temperature as float | sets the day temperature |
-| thermostat_holidaytemp | TOPIC_THERMOSTAT_CMD_HOLIDAYTEMP | temperature as float | sets the holiday temperature |
-| thermostat_comfort | TOPIC_BOILER_CMD_COMFORT | temperature as float | sets the comfort temperature |
-| shower_timer | TOPIC_SHOWER_TIMER | 0 or 1 | enables/disables shower timer |
-| shower_alert | TOPIC_SHOWER_ALERT | 0 or 1 | enables/disables shower alert |
+| `sensors` | temperature readings from any external Dallas sensors attached to the ESP | `{"temp_1":"20.18","temp_2":"40.81"}` |
+| `start` | this is the MQTT will and testament messages | `online` or `offline` |
+| `heartbeat` | if enabled send out key system stats | `version=1.9.2b6, IP=10.10.10.198, rssid=72%, load=1%, uptime=364secs, freemem=52%` |
+| `tapwater_active` | individual message if using a boolean sensor to show if hot tap water is running | `0` or `1` |
+| `heating_active` | individual message if using a boolean sensor to show if heating is on | `0` or `1` |
+| `boiler_data` | all the key data from the Boiler device | `{"wWComfort":"Hot","wWSelTemp":54," .... ` see below for full example |
+| `thermostat_data` | data from each of the Thermometer's Heating Circuits. Default HC is 1. The data sent depends on the model. | `{"hc1":{"seltemp":15,"currtemp":20.6,"mode":"auto"}` |
+| `shower_data` | the shower timer and alert toggles plus the duration of the last shower taken | `{"timer":"0","alert":"0","duration":"4 minutes 32 seconds}` |
+| `sm_data` | all data from the Solar Module (if connected) | JSON with `collectortemp` `bottomtemp` `pumpmodulation` `pump` `energylasthour` `energytoday` `energytotal` `pumpWorkMin` |
+| `hp_data` | all data from the Heat Pump (if connected) | `{"pumpmodulation":"1", "pumpspeed": 20}` |
 
-For example to change the thermostat set temperature to 20 degrees send the value `20` as the payload to the topic `home/ems-esp/thermostat_cmd_temp`.
+## Receiving MQTT commands
 
-To see which MQTT topics the EMS-ESP is subscribed too use the command `mqttlog`. This will also show the recent topics and payloads the system has published.
+EMS-ESP subscribes to the following topics used to send commands to the device:
 
-## Monitoring the MQTT
+| Topic               | Description         | Payload Format | Example |
+| ------------------- | ------------------------- | ---------------------- | -- | ---------------------------------------- |
+| `start` | this is the MQTT will and testament messages back from the broker | `online` or `offline` | `offline` |
+| `restart` | restarts the ESP | | |
+| `thermostat_cmd_temp<n>` | sets the thermostat current setpoint temperature to the Heating Circuit `n` (1-4) | temperature value as a float | `20.8` |
+| `thermostat_cmd_mode<n>` | sets the thermostat current mode to the Heating Circuit `n` (1-4) |1=auto, day, night| `1` |
+| `thermostat_cmd` | send a generic command to control the thermostat | * `nightemp` * `daytemp` *`holidaytemp` | `daytemp 22` |
+| `shower_data` | for setting the shower timer or alert toggle | JSON as `{"timer|alert":"0|1"}` | `{"timer":"1"}` |
+| `generic_cmd` | for sending a command to the EMS-ESP, e.g. sending a shot of cold water | `coldshot` | `coldshot` |
+| `boiler_cmd` | for sending generic command to control the Boiler | * `comfort [hot|comfort|intelligent]` *`flowtemp <temp>` | `flowtemp 55` |
+| `boiler_cmd_wwactivated` | for receiving boiler controls from a HA HVAC component | `"1"` or `"0"` | `"1"` |
+| `boiler_cmd_wwtemp` | for receiving boiler temperature setting from a HA HVAC component | the temperature value | `60` |
 
-Use the telnet command `mqttlog` to show which topics are being subscribed too and what the latest published topics and payloads are.
+## Monitoring MQTT
+
+In Telnet the command `mqttlog` will show you the last messages published as well as which topics are being subscribed to. In the WebUI you also see real-time the last set of published messages in the System Status screen. Below is an example of the telnet command.
 
 ```
+[telnet session]
 mqttlog
+
 MQTT publish log:
   Topic:start Payload:start
-  Topic:shower_timer Payload:0
-  Topic:shower_alert Payload:0
-  Topic:boiler_data Payload:{"wWComfort":"Hot","wWSelTemp":55,"selFlowTemp":5,"selBurnPow":0,"curBurnPow":0,"pumpMod":0,"wWCurTmp":50.3,"wWCurFlow":0,"curFlowTemp":53.6,"retTemp":53.2,"sysPress":1.7,"boilTemp":55,"wWActivated":"on","burnGas":"off","heatPmp":"off","fanWork":"off","ignWork":"off","wWCirc":"off","wWHeat":"on","burnStarts":227170,"burnWorkMin":367173,"heatWorkMin":294084,"ServiceCode":"0H","ServiceCodeNumber":203}
+  Topic:heartbeat Payload:version=1.9.2b6, IP=10.10.10.198, rssid=72%, load=1%, uptime=364secs, freemem=52%
+  Topic:boiler_data Payload:{"wWComfort":"Hot","wWSelTemp":54,"wWDesiredTemp":70,"selFlowTemp":5,"selBurnPow":0,"curBurnPow":0,"pumpMod":0,"wWCircPump":0,"wWCurTmp":36.7,"wWCurFlow":0,"curFlowTemp":43.4,"retTemp":41,"sysPress":1.7,"boilTemp":45.5,"wWActivated":"on","burnGas":"off","flameCurr":0,"heatPmp":"off","fanWork":"off","ignWork":"off","wWCirc":"off","heating_temp":75,"pump_mod_max":90,"pump_mod_min":60,"wWHeat":"on","wWStarts":206017,"wWWorkM":73890,"UBAuptime":3471966,"burnStarts":229866,"burnWorkMin":368989,"heatWorkMin":295099,"ServiceCode":"0H","ServiceCodeNumber":203}
   Topic:tapwater_active Payload:0
   Topic:heating_active Payload:0
-  Topic:thermostat_data1 Payload:{"thermostat_seltemp":20.5,"thermostat_currtemp":20.5,"thermostat_mode":"auto"}
-  Topic:showertime Payload:5 minutes and 59 seconds
+  Topic:thermostat_data Payload:{"hc1":{"seltemp":15,"currtemp":20.6,"mode":"auto"}}
 
-MQTT subscribe log:
+MQTT subscriptions:
   Topic:home/ems-esp/restart
   Topic:home/ems-esp/start
   Topic:home/ems-esp/thermostat_cmd_temp1
   Topic:home/ems-esp/thermostat_cmd_mode1
-  Topic:home/ems-esp/thermostat_daytemp
-  Topic:home/ems-esp/thermostat_nighttemp
-  Topic:home/ems-esp/thermostat_holidayttemp
+  Topic:home/ems-esp/thermostat_cmd_temp2
+  Topic:home/ems-esp/thermostat_cmd_mode2
+  Topic:home/ems-esp/thermostat_cmd_temp3
+  Topic:home/ems-esp/thermostat_cmd_mode3
+  Topic:home/ems-esp/thermostat_cmd_temp4
+  Topic:home/ems-esp/thermostat_cmd_mode4
+  Topic:home/ems-esp/thermostat_cmd
+  Topic:home/ems-esp/boiler_cmd
   Topic:home/ems-esp/boiler_cmd_wwactivated
   Topic:home/ems-esp/boiler_cmd_wwtemp
-  Topic:home/ems-esp/boiler_cmd_comfort
-  Topic:home/ems-esp/boiler_cmd_flowtemp
-  Topic:home/ems-esp/shower_timer
-  Topic:home/ems-esp/shower_alert
-  Topic:home/ems-esp/shower_coldshot                                                                                                                                                                                                     
+  Topic:home/ems-esp/generic_cmd
+  Topic:home/ems-esp/shower_data
 ```
 
-One of my favourite apps for monitoring MQTT is [MQTT Explorer](http://mqtt-explorer.com/).
-
-## Supporting multiple Heating Circuits
-
-When using more than 1 heating circuit with a thermometer, suffix the topics with the Heating Circuit number (1 to 4). For example:
-
-```
-   mode_state_topic: "home/ems-esp/thermostat_data2"
-   current_temperature_topic: "home/ems-esp/thermostat_data2"
-   temperature_state_topic: "home/ems-esp/thermostat_data2"
-
-   temperature_command_topic: "home/ems-esp/thermostat_cmd_temp2"
-   mode_command_topic: "home/ems-esp/thermostat_cmd_mode2"
-```
-
-## External temperature sensors
-
-If you have Dallas sensors attached, the values will be sent as a single payload to the MQTT topic **sensors** with JSON key/value string with _key_ **temp_<sensor number>** and value the floating point temperature values.
-
-
-
-
+If you want more precise monitoring of the MQTT traffic I suggest using [MQTT Explorer](http://mqtt-explorer.com/).
