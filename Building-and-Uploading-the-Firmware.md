@@ -9,16 +9,15 @@ This requires PlatformIO.
 - Restart the PC (if using Windows) to apply the new PATH settings. It should now detect Git
 - Install the VSC extension "PlatformIO IDE"
 - Git clone this repo with "git clone" from the command palette and using the URL https://github.com/proddy/EMS-ESP.git
-- Install NodeJS version 10 from [here](https://nodejs.org/en/download/)
-- Test if Node is installed correctly by `node --version` 
-- Install the gulp module in the `tools/webfilesbuilder` folder with:
+- Install NodeJS from [here](https://nodejs.org/en/download/). If you're on Ubuntu quick instructions can be found [here](https://tecadmin.net/install-latest-nodejs-npm-on-ubuntu/).
+- Test if Node is installed correctly by `node --version` (both v10 and v12 are ok)
+- Install the modules in the `tools/webfilesbuilder` folder with:
 ```
 cd tools/webfilesbuilder
 npm ci
 ```
-(ignore any warnings)
-- Check you can build the web files by typing `gulp` or `node .\node_modules\gulp\bin\gulp.js`. Do this command from within the `webfilesbuilder` folder.
-- Finally use the build targets in PlatformIO's side bar or the buttons in the bottom bar to build & upload
+- Check you can build the web files by typing `node node_modules/gulp/bin/gulp.js` from the `webfilesbuilder` folder.
+- Finally use the build targets in PlatformIO's to build & upload.
 
 If you seeing fatal errors in the npm install and came from an earlier build then you'll may need to refresh the library, like
 1. Remove the local `node_modules`
