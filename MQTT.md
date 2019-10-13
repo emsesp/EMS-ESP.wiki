@@ -11,7 +11,7 @@ All the key information from each of the EMS devices connected (Boilers, Thermos
 The table below shows examples of the topics being published:
 
 | Topic               | Description         | Payload Example |
-| ------------------- | ------------------------- | ---------------------- | ---------------------------------------- |
+| ------------------- | ------------------- | --------------- |
 | `sensors` | temperature readings from any external Dallas sensors attached to the ESP | `{"temp_1":"20.18","temp_2":"40.81"}` |
 | `start` | this is the MQTT will and testament messages | `online` or `offline` |
 | `heartbeat` | if enabled send out key system stats | `version=1.9.2b6, IP=10.10.10.198, rssid=72%, load=1%, uptime=364secs, freemem=52%` |
@@ -28,7 +28,7 @@ The table below shows examples of the topics being published:
 EMS-ESP subscribes to the following topics used to send commands to the device:
 
 | Topic               | Description         | Payload Format | Example |
-| ------------------- | ------------------------- | ---------------------- | -- | ---------------------------------------- |
+| ------------------- | ------------------- | -------------- | ------- |
 | `start` | this is the MQTT will and testament messages back from the broker | `online` or `offline` | `offline` |
 | `restart` | restarts the ESP | | |
 | `thermostat_cmd_temp<n>` | sets the thermostat current setpoint temperature to the Heating Circuit `n` (1-4) | temperature value as a float | `20.8` |
