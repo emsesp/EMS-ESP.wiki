@@ -18,7 +18,7 @@ The table below shows examples of the topics being published:
 | `tapwater_active` | individual message if using a boolean sensor to show if hot tap water is running | `0` or `1` |
 | `heating_active` | individual message if using a boolean sensor to show if heating is on | `0` or `1` |
 | `boiler_data` | all the key data from the Boiler device | `{"wWComfort":"Hot","wWSelTemp":54," .... ` see below for full example |
-| `thermostat_data` | data from each of the Thermometer's Heating Circuits. Default HC is 1. The data sent depends on the model. | `{"hc1":{"seltemp":15,"currtemp":20.6,"mode":"auto"}` |
+| `thermostat_data` | data from each of the Thermometer's Heating Circuits. Default HC is 1. The data sent depends on the model. | `{ {"hc1":{"seltemp":15,"currtemp":20.6,"mode":"auto"}, {"hc2":{"seltemp":8,"currtemp":18.2,"mode":"off"} }` |
 | `shower_data` | the shower timer and alert toggles plus the duration of the last shower taken | `{"timer":"0","alert":"0","duration":"4 minutes 32 seconds}` |
 | `sm_data` | all data from the Solar Module (if connected) | JSON with `collectortemp` `bottomtemp` `pumpmodulation` `pump` `energylasthour` `energytoday` `energytotal` `pumpWorkMin` |
 | `hp_data` | all data from the Heat Pump (if connected) | `{"pumpmodulation":"1", "pumpspeed": 20}` |
