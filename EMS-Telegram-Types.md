@@ -1,3 +1,6 @@
+## Another good source of EMS and EMS+ investigation look at https://github.com/Th3M3/buderus_ems-wiki 
+
+
 # Telegram Type : A2
 
 This message is a EMS 1.0 message 
