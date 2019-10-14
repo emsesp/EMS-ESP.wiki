@@ -1,46 +1,48 @@
-Most Bosch branded boilers that support the Logamatic EMS bus protocols work with this design. This includes Nefit, Buderus, Worcester, and Junkers (all copyrighted). Please make sure you read the **Disclaimer** carefully before sending ambiguous messages to your EMS bus as you could cause serious damage to your equipment.
+Most Bosch branded boilers that support the Logamatic EMS bus protocols work with this design. This includes Nefit, Buderus, Worcester, Junkers and Sieger (all copyrighted). Please make sure you read the **Disclaimer** carefully before sending ambiguous messages to your EMS bus as you could cause serious damage to your equipment.
 
-## Which thermostats are supported?
+Thermostats types are constantly added to the database (see file `ems_devices.h`). The telnet command `devices all` will list all supported device models.
 
-Thermostats types are constantly added to the database (see file `ems_devices.h` or type `devices` in the command window) when discovered by users. As of version 1.8 they are:
+### Thermostats:
 
+* Buderus RC10, RC20, RC20F, RC30, R35, RC300, RC310, RC3000
+* Buderus Logamatic TC100 (read-only)
+* Nefit Moduline 100, 300, 400, 1010, 3000
+* Nefit Moduline Easy (read-only)
+* Bosch Easy, CW100, CT200  (read-only)
+* Junkers FR10, FR100, FR110, FW100, FW120
 * Sieger ES73
-* RC10/Nefit Moduline 100
-* RC20/Nefit Moduline 300
-* RC20F
-* RC30/Nefit Moduline 400
-* RC35
-* RC300/RC310/RC3000
-* Nefit Moduline 1010
-* Junkers FR10
-* TC100/Nefit Easy **!**
-* Bosch Easy **!**
-* Bosch CW100 **!**
 
-**!** = read-only currently supported. Not able to change settings.
+### Boilers:
 
-## Which boilers and other EMS devices are supported?
+* Buderus GBx72, GB162, GB152, Logamax U122, Logamax plus/GB192, Logano
+* Bosch Condens 2500
+* Worcester-Bosch Greenstar 550CDi
+* Worcester Bosch Greenstar 24i
+* Junkers Cerapur, Heatronic 3 boilers
+* Nefit Proline, Trendline, Topline, Enviline, Smartline
+* Sieger BK15 Boiler
 
-* MC10 Module
-* Buderus GB172/Nefit Trendline
-* Nefit Topline Compact/Buderus GB162
-* Buderus Logamax U122
-* Buderus Logamax plus/GB192
-* Sieger BK15 Boiler/Nefit Smartline
-* Bosch Condens 2500/Junkers Cerapur Comfort
-* Nefit Proline
-* MM10 Mixer Module
-* WM10 Switch Module
-* MM100 Mixing Module
-* MM100 Mixing Module
-* BC10/RFM20 Receiver
-* BC10 Base Controller
-* BC25 Base Controller
+### Solar Modules:
+
+* Buderus SM10, SM50, SM100 Solar Module
+* Junkers ISM1 Solar Module
+
+### Mixing Modules:
+
+* Buderus MM10, MM50, MM100 Mixer Module
+
+### Heat Pump Modules:
+
+* Buderus HeatPump Module
+
+### Other devices:
+
+* Generic Buderus MC10 Module
+* Buderus WM10 Switch Module
+* Buderus RFM20 Receiver
+* Buderus BC10, BC25 Base Controller
+* Buderus Web Gateway KM200
 * Nefit Moduline Easy Connect
 * Bosch Easy Connect
-* SM10 Solar Module
-* SM100 Solar Module
-* Junkers ISM1 Solar Module
-* EMS-OT OpenTherm converter (not fully tested)
-* Web Gateway KM200
-* HeatPump Module
+* EMS-OT OpenTherm converter
+* Junkers Controller
