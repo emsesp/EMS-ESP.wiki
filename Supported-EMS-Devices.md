@@ -8,7 +8,7 @@ Thermostats types are constantly added to the database (see file `ems_devices.h`
 * Buderus Logamatic TC100 (read-only)
 * Nefit Moduline 100, 300, 400, 1010, 3000
 * Nefit Moduline Easy (read-only)
-* Bosch Easy, CW100, CT200  (read-only)
+* Bosch CW100, Easy Control/CT200  (read-only)
 * Junkers FR10, FR100, FR110, FW100, FW120
 * Sieger ES73
 
