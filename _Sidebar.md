@@ -22,8 +22,8 @@
 * [Building your own simple test circuit](building-your-own-test-circuit)
 
 ### Customizing the code
-* [How the Code Works](how-the-code-works)
-* [Contributing to the Project](contributing-to-the-project)
+* [How the code works](how-the-code-works)
+* [Contributing to this project](contributing-to-the-project)
 * [Wish List](Wish-List)
 
 ### Integrations
