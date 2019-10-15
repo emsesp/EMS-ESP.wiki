@@ -49,7 +49,7 @@ Then try the following to isolate the root cause of the problem:
 * Perhaps it's the Tx logic, which can be disabled using `set listen_mode on` (or via the web). See next session below for Tx issues.
 * Perhaps the MQTT is failing, which can be disabled with `set publish_time 0` or `set mqtt_enabled false` (or via the web).
 * Perhaps the UART low-level code to read the signals from the circuit is causing interference somewhere. Detach the ESP8266 from the circuit (or gateway module) and start it without any of the GPIOs attached to see if it is any more stable.
-* As a last resort try wiping the ESP8266 and uploading the firmware again. Use `pio run -t erase`.
+* As a last resort try wiping the ESP8266 and uploading the firmware again. Use `pio run -t erase` or `esptool.py erase_flash`.
 
 ### Tx not working?
 
