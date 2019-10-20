@@ -11,8 +11,8 @@
 | EMS board | ESP8266 dev board |
 | ----------|------------------ |
 | Ground/G/J2|  GND/G |
-| Rx/J2 | D7 |
-| Tx/J2 | D8 |
+| Rx/J2 | D7/GPIO13 |
+| Tx/J2 | D8/GPIO15 |
 | VC/J2 | 3v3 |
 10.   Connect the EMS lines to the ESP. This can be done via the two EMS wires or via the 3.5mm service jack if you have a bbqkees board.
 11.   The ESP will first perform an autodetect to try and discover all the EMS devices attached. If your boiler and thermostat are recognized it will remember these device types.
