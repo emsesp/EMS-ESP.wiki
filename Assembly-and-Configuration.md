@@ -11,9 +11,12 @@
 | EMS board | ESP8266 dev board |
 | ----------|------------------ |
 | Ground/G/J2|  GND/G |
-| Rx/J2 | D7/GPIO13 |
-| Tx/J2 | D8/GPIO15 |
+| Rx/J2 | D7/GPIO13 * |
+| Tx/J2 | D8/GPIO15 *|
 | VC/J2 | 3v3 |
+
+\* Note the firmware purposely switches the UART0 from the standard GPIOs (Rx 1 and Tx 3) to pins 13 and 15 to prevent Serial traffic (e.g. via a USB connection) interfere with the EMS line. See [the official document](https://arduino-esp8266.readthedocs.io/en/latest/reference.html#serial). 
+
 10.   Connect the EMS lines to the ESP. This can be done via the two EMS wires or via the 3.5mm service jack if you have a bbqkees board.
 11.   The ESP will first perform an autodetect to try and discover all the EMS devices attached. If your boiler and thermostat are recognized it will remember these device types.
 12.   To configure other settings such as GPIO pins, MQTT settings either use the web interface or telnet to the ESP and use the command `set` to see all options.
