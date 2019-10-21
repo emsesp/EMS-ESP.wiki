@@ -24,7 +24,7 @@ The table below shows examples of the topics being published:
 | ------------------- | ------------------- | --------------- |
 | `sensors` | temperature readings from any external Dallas sensors attached to the ESP | `{"temp_1":"20.18","temp_2":"40.81"}` |
 | `start` | this is the MQTT will and testament messages | `online` or `offline` |
-| `heartbeat` | if enabled send out key system stats in JSON | `{ version:"1.9.1", IP:"10.10.10.198", rssid:72, load:1, uptime:364, freemem:52 }` |
+| `heartbeat` | if enabled send out key system stats in JSON | `{"version":"1.9.3b3","IP":"10.10.10.198","rssid":68,"load":100,"uptime":4,"freemem":68,"MQTTdisconnects":0}` |
 | `tapwater_active` | individual message if using a boolean sensor to show if hot tap water is running | `0` or `1` |
 | `heating_active` | individual message if using a boolean sensor to show if heating is on | `0` or `1` |
 | `boiler_data` | all the key data from the Boiler device | `{"wWComfort":"Hot","wWSelTemp":54,....` (see the example in the Monitoring MQTT section below) |
