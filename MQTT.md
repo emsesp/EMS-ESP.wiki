@@ -6,7 +6,7 @@ Likewise the Keep Alive (`mqtt_keepalive`) can be set. Keep alive ensures that t
 
 `mqtt_retain` sets the MQTT retain flag for all published messages on the broker. It's set to off as default.
 
-More information on MQTT can be found at [HiveMQ](https://www.hivemq.com/tags/mqtt-essentials/).
+[HiveMQ](https://www.hivemq.com/tags/mqtt-essentials/) has a good explanation of MQTT.
 
 ## MQTT topics
 
