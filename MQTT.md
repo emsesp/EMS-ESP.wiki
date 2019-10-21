@@ -42,9 +42,9 @@ EMS-ESP subscribes to the following topics used to send commands to the device:
 | ------------------- | ------------------- | -------------- | ------- |
 | `start` | this is the MQTT will and testament messages back from the broker | `online` or `offline` | `offline` |
 | `restart` | restarts the ESP | | |
-| `thermostat_cmd_temp<n>` | sets the thermostat current setpoint temperature to the Heating Circuit `n` (1-4) | temperature value as a float | `20.8` |
-| `thermostat_cmd_mode<n>` | sets the thermostat current mode to the Heating Circuit `n` (1-4) |auto, day, night, off, manual | `auto` |
-| `thermostat_cmd` | send a generic command to control the thermostat | JSON `{"cmd":<command>,"data":<value>` with `command` being `nightemp`, `daytemp` or `holidaytemp`  and `value` a numeric value | `{ "cmd":"daytemp", "data": 20 }` |
+| `thermostat_cmd_temp<n>` | sets the thermostat current setpoint temperature to the Heating Circuit `n` (1-4). This is specific for the Home Assistant climate component | temperature value as a float | `20.8` |
+| `thermostat_cmd_mode<n>` | sets the thermostat current mode to the Heating Circuit `n` (1-4). This is specific for the Home Assistant climate component | auto, day, night, off, manual | `auto` |
+| `thermostat_cmd` | send a generic command to control the thermostat | JSON `{"cmd":<command>,"data":<value>` with `command` being `temp`, `mode`, `nightemp`, `daytemp` or `holidaytemp` and `value` a numeric value | `{ "cmd":"daytemp", "data": 20 }` |
 | `shower_data` | for setting the shower timer or alert toggle | JSON as `{"timer|alert":"0|1"}` | `{"timer":"1"}` |
 | `generic_cmd` | for sending a command to the EMS-ESP, e.g. sending a shot of cold water | `coldshot` | `coldshot` |
 | `boiler_cmd` | for sending generic command to control the Boiler | JSON `{"cmd":<command>,"data":<value>` with `command` being `comfort` and `data` = `[hot,comfort,intelligent]` or `flowtemp` with `data` being the desired temperature | `{"cmd":"flowtemp",data:55}` |
