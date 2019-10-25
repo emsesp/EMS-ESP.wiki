@@ -1,6 +1,6 @@
 Most Bosch branded boilers that support the Logamatic EMS bus protocols work with this design. This includes Nefit, Buderus, Worcester, Junkers and Sieger (all copyrighted). Please make sure you read the **Disclaimer** carefully before sending ambiguous messages to your EMS bus as you could cause serious damage to your equipment.
 
-Thermostats types are constantly added to the database (see file `ems_devices.h`). The telnet command `devices all` will list all supported device models.
+EMS devices are being constantly added to the database (see file `ems_devices.h`) on each new release. The telnet command `devices all` will list all supported device models.
 
 ### Thermostats:
 
@@ -14,13 +14,13 @@ Thermostats types are constantly added to the database (see file `ems_devices.h`
 
 ### Boilers:
 
-* Buderus GBx72, GB162, GB152, Logamax U122, Logamax plus/GB192, Logano
+* Buderus GBx72, GB162, GB152, GB125, Logamax U122, Logamax plus/GB192, Logano
 * Bosch Condens 2500
 * Worcester-Bosch Greenstar 550CDi
 * Worcester Bosch Greenstar 24i
 * Junkers Cerapur, Heatronic 3 boilers
 * Nefit Proline, Trendline, Topline, Enviline, Smartline
-* Sieger BK15 Boiler
+* Sieger BK13 and BK15 Boiler
 
 ### Solar Modules:
 
