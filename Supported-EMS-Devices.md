@@ -40,7 +40,7 @@ EMS devices are being constantly added to the database (see file `ems_devices.h`
 * Generic Buderus MC10 Module
 * Buderus WM10 Switch Module
 * Buderus RFM20 Receiver
-* Buderus BC10, BC25 Base Controller
+* Buderus BC10, BC25, BC40 Base Controller
 * Buderus Web Gateway KM200
 * Nefit Moduline Easy Connect
 * Bosch Easy Connect
