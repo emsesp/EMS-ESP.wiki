@@ -1,22 +1,27 @@
 ## MQTT configuration
 
+#### QOS
 The QOS (Quality Of Service) is configurable within telnet (`mqtt_qos`) and WebUI. Valid options are At most once (0) At least once (1) and Exactly once (2). The default is 0.
 
-Likewise the Keep Alive (`mqtt_keepalive`) can be set. Keep alive ensures that the connection between the broker and client is still open and that the broker and the client are aware of being connected. This value is the number of seconds before giving up on a response and set to 60 (1 minute) as default. The lower the number the more wifi traffic but greater the stability.
+#### Keep Alive
+Likewise the Keep Alive (`mqtt_keepalive`) can be set. Keep alive ensures that the connection between the broker and client is still open and that the broker and the client are aware of being connected. This value is the number of seconds before giving up on a response and default set to 60 (1 minute). The lower the number the more WiFi traffic but greater the stability.
 
+#### Retain
 `mqtt_retain` sets the MQTT retain flag for all published messages on the broker. It's set to off as default.
 
 [HiveMQ](https://www.hivemq.com/tags/mqtt-essentials/) has a good explanation of MQTT.
 
 ## MQTT topics
 
-Note, *all* topics are prefixed with `[base]`/[`host name`]/ where both `base` and `host name` are configurable in the Web UI.  The default is `home/ems-esp/`.
+*all* topics are prefixed with `[base]`/[`host name`]/ where both `base` and `host name` are configurable in the Web UI.  The default is `home/ems-esp/`.
 
 If you want to configure the topic names, these can be changed in the file `src/my_config.h`.
 
 ## Which data is getting published?
 
-All the key information from each of the EMS devices connected (Boilers, Thermostats, Solar Modules etc) are sent periodically on a single MQTT topic. The frequency of these publishes can be adjusted by the `publish_time` parameter which is set to 2 minutes (120 seconds) as default. If the data in the payload has not changed since the last publish, it is ignored.
+All the key information from each of the EMS devices connected (Boilers, Thermostats, Solar Modules etc) are sent periodically on a single MQTT topic. The frequency of these publishes can be adjusted by the `publish_time` parameter which is set to 2 minutes (120 seconds) as default.
+
+If the data in the payload has not changed since the last publish, it is ignored. Although from version 1.9.4 this can also be configured with the `publish_always` command and WebUI parameter. For example `set publish_always on` will always publish MQTT topics regardless if any of the data parameters have changed.
 
 The table below shows examples of the topics being published:
 
