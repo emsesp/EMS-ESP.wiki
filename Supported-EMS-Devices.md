@@ -9,7 +9,7 @@ EMS devices are being constantly added to the database (see file `ems_devices.h`
 * Nefit Moduline 100, 300, 400, 1010, 3000
 * Nefit Moduline Easy (read-only)
 * Bosch CW100, Easy Control/CT200  (read-only)
-* Junkers FR10, FR100, FR110, FW100, FW120
+* Junkers FR10, FR50, FR100, FR110, FW100, FW120
 * Sieger ES73
 
 ### Boilers:
@@ -18,7 +18,7 @@ EMS devices are being constantly added to the database (see file `ems_devices.h`
 * Bosch Condens 2500
 * Worcester-Bosch Greenstar 550CDi
 * Worcester Bosch Greenstar 24i
-* Junkers Cerapur, Heatronic 3 boilers
+* Junkers Cerapur, Junkers Heatronic 3 boilers
 * Nefit Proline, Trendline, Topline, Enviline, Smartline
 * Sieger BK13 and BK15 Boiler
 
@@ -29,7 +29,7 @@ EMS devices are being constantly added to the database (see file `ems_devices.h`
 
 ### Mixing Modules:
 
-* Buderus MM10, MM50, MM100 Mixer Module
+* Buderus MM10, MM50, MM100, MM200 Mixer Module
 
 ### Heat Pump Modules:
 
