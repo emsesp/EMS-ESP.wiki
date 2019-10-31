@@ -35,6 +35,7 @@ Here are some first things to check
 
 * Check you're using a genuine ESP8266 (like the Wemos D1 or Nodemcuv2). There have been reports of some esp8266 clones (noticeably from DO-IT) which are problematic. See this message from [bbqkees](https://github.com/proddy/EMS-ESP/issues/173#issuecomment-528791079).
 * Check that the settings can be saved after a set command. Check with typing `set` into the telnet session.
+* Can you reproduce the problem using the official firmware .bin files from the GitHub Release page?
 * If you compiled the firmware yourself
   1) Check if you can you reproduce this using the precompiled firmware from the GitHub Releases page
   2) Check that your `platformio.ini` file is up-to-date with the example one provided
