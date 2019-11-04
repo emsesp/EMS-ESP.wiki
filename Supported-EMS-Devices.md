@@ -14,7 +14,7 @@ EMS devices are being constantly added to the database (see file `ems_devices.h`
 
 ### Boilers:
 
-* Buderus GBx72, GB162, GB152, GB125, Logamax U122, Logamax plus/GB192, Logano
+* Buderus GBx72, GB162, GB152, GB125, Logamax U122, Logamax Plus GB192, Logamax Plus GB122, Logano
 * Bosch Condens 2500
 * Worcester-Bosch Greenstar 550CDi
 * Worcester Bosch Greenstar 24i
