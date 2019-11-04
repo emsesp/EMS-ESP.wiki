@@ -1,24 +1,26 @@
 # FAQ on common issues
 
-### Web is showing blank pages after logging in?
+### Web UI is showing blank pages after logging in?
 
-Due to an issue in how web socket authentication is support in some browsers, the web interface will currently not work with
+Due to an issue in how web socket authentication is supported in some browsers, the web interface will currently not work with
 * Safari
 * Any browser on an iOS or iPadOS device (so iPhones and iPads)
 
-and the Dashboard will show as empty page.
+and the Dashboard will show an empty page.
   
 A workaround is to use another browser like Chrome or Firefox until the issue has been resolved in the 3rd party library. See [here](https://github.com/me-no-dev/ESPAsyncWebServer/issues/575) and [here](https://bugs.webkit.org/show_bug.cgi?id=80362) for further details on the bug.
 
-### Web is slow or not responding?
+### Web UI is slow or not responding?
 
 Check that you have compiled the firmware with the correct ESP8266 board. In PlatformIO look for `board =` in the `[env]` section. There are noticeable differences between flash chips on certain branded and clone ESP8266 development boards. Best let PlatformIO figure out which one to use (e.g. dio, dout, qio).
+
+Also certain ESP8266 boards (like from DO-IT) have been problematic. Check that first before logging an issue.
 
 ### Can't connect via WiFi to the EMS-ESP?
 
 The EMS-ESP is probably in Access Point mode. Look for a wifi SSID 'ems-esp', connect to this and open a browser to 'https://192.168.4.1'. If you have configured a WiFi client your router would have appointed an IP address via DHCP. You should be able to connect via https://ems-esp or https://ems-esp.local.
 
-If you're still unable to connect to the EMS-ESP, hook it up to the USB and open a serial monitor to the COM port to see what is happening. The serial output will always automatically be switched off when there is a connection to the EMS bus. To force it on at boot up, re-compile the code by adding `-DFORCE_SERIAL` to the `general_flags` in `platformio.ini`. Note make sure you re-compile without this flag when putting the EMS-ESP back into production use.
+If you're still unable to connect to the EMS-ESP, hook it up to the USB and open a serial monitor to the COM port to see what is happening. The serial output will always automatically be switched off when there is a connection to the EMS bus. To force it on at bootup, re-compile the code by adding `-DFORCE_SERIAL` to the `general_flags` in `platformio.ini`. Note make sure you re-compile without this flag when putting the EMS-ESP back into production use.
 
 ### EMS Bus shows as disconnected?
 
@@ -56,7 +58,7 @@ Then try the following to isolate the root cause of the problem:
 
 First make sure 'listen_mode' is not on as this disables writing to the EMS bus (called Tx). Verify this with the `set` command.
 
-A quick test is to manually send a command with verbose logging enabled, for example this will request the version information from the boiler on Device ID 0x08:
+A quick test is to manually send a command with verbose logging enabled, for example, this will request the version information from the boiler on Device ID 0x08:
 
 ```
 log v
