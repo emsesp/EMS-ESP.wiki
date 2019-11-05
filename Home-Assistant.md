@@ -23,23 +23,25 @@ binary_sensor: !include binary_sensor.yaml
 Create a component for each, using the HC number appended to the end of the topics. For example
 
 ```yaml
- - platform: mqtt
-   name: Thermostat HC1
-   modes:
-     - "auto"
-     - "manual"
-     - "off"
+- platform: mqtt
+  name: Thermostat HC2
+  modes:
+    - "auto"
+    - "heat"
+    - "off"
+  mode_command_topic: "home/ems-esp/thermostat_cmd_mode2"
+  temperature_command_topic: "home/ems-esp/thermostat_cmd_temp2"
+   
+  mode_state_topic: "home/ems-esp/thermostat_data"
+  current_temperature_topic: "home/ems-esp/thermostat_data"
+  temperature_state_topic: "home/ems-esp/thermostat_data"
 
-   mode_state_topic: "home/ems-esp/thermostat_data1"
-   current_temperature_topic: "home/ems-esp/thermostat_data1"
-   temperature_state_topic: "home/ems-esp/thermostat_data1"
+  mode_state_template: "{% if value_json.hc2.mode == 'manual' %} heat {% else %} {{value_json.hc2.mode}} {% endif %}"
 
-   temperature_command_topic: "home/ems-esp/thermostat_cmd_temp1"
-   mode_command_topic: "home/ems-esp/thermostat_cmd_mode1"
-
-   mode_state_template: "{{ value_json.thermostat_mode1 }}"
-   current_temperature_template: "{{ value_json.thermostat_currtemp1 }}"
-   temperature_state_template: "{{ value_json.thermostat_seltemp1 }}"
+  current_temperature_template: "{{ value_json.hc2.currtemp }}"
+  temperature_state_template: "{{ value_json.hc2.seltemp }}"
+   
+  temp_step: 0.5
 
 ```
 
