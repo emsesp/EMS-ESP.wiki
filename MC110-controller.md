@@ -2,7 +2,7 @@ The various types from newer EMS+ controllers like the MC110 found in GB125's.
 
 Byte 1 is the 1st byte of the data block (which is the 5th byte of the telegram for EMS 1.0 for example).
 
-This information was compiled with most if it coming from https://github.com/Th3M3/buderus_ems-wiki 
+This information was compiled with most if it coming from https://github.com/Th3M3/buderus_ems-wiki. Kudos to @Th3M3 for collecting this.
 
 ## 0xD1: UBAOutdoorTempMessage
 
@@ -65,6 +65,19 @@ Sent every 3 seconds
 24 - 25 = same as 8-9
 ```
 
+From @bobzomer:
+
+When offset (byte 4) is 0 (ex. `08 00 E4 00 10 20 30 59 00 CC 1E 01 02 64 00 02 00 00 00 00 00 80 00 00 00 FF 00 01 02 80 00`)
+* Status code in byte 9 (CC = 204)
+* Target heater temperature in byte 10 (1E = 30°C)
+* Real heater temperature in 0.1°C in bytes 11-12 and 27-28 (0102 = 25.8°C)
+* Minimum burner power in byte 13 (64 = 100%)
+* Real burner power in byte 14 (here 0 = 0%, when burner is active 64 = 100%)
+* Flame current in 0.1 µA in bytes 23-24 (here 0000 = 0µA, when burner is active 020F = 52.7µA)
+
+When offset (byte 4) is 1B (ex. `08 00 E4 1B 01 00 80 00 00 F8 80 00`)
+* Smoke temperature in 0.1°C in bytes 8-9 (00F8 = 24.8°C)
+
 ## 0xE5: UBAMonitorSlow
 
 Sent every 60 seconds
@@ -108,7 +121,7 @@ Sent every 10 seconds
  bit 2 : circulating pump on
  bit 4 : WW-preparation (when switching to daytime operation sometimes short 0, then again 1)
  bit 5 : WW preparation
-15 - 17 =  Warmwater preparations
+15 - 17 = Warmwater preparations
 18 - 20 = # hours water heating
 21 = Warming water (0x64 = 100%)
 24 = Set value of time program (if set = "off": 0x00)
