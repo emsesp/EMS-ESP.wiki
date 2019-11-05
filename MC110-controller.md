@@ -2,6 +2,8 @@ The various types from newer EMS+ controllers like the MC110 found in GB125's.
 
 Byte 1 is the 1st byte of the data block (which is the 5th byte of the telegram for EMS 1.0 for example).
 
+Bit 0 is the first byte (so value & 0x01)
+
 This information was compiled with most if it coming from https://github.com/Th3M3/buderus_ems-wiki. Kudos to @Th3M3 for collecting this.
 
 ## 0xD1: UBAOutdoorTempMessage
@@ -45,7 +47,7 @@ Sent every 10 seconds
 15 = Always 0x64 (100%)
 16 = Boiler max. temperature in C
 19 = %, is 0x64 (100%) if byte 1/bit 1 is set to 1. Otherwise 0.
-20 = _Coolset temperature for DHW preparation in C
+20 = Cool set temperature for DHW preparation in C
 ```
 
 ## 0xE4: UBAMonitorFast
@@ -128,7 +130,7 @@ Sent every 10 seconds
 26 = same as byte 1, in C
 ```
 
-##  0x07E4: UBA Status
+## 0x07E4: UBA Status
 
 Sent every 10 seconds
 
