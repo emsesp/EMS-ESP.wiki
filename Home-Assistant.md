@@ -56,60 +56,60 @@ Thanks to @S-Przybylski for these additions.
 # EMS-ESP Statistics - heartbeat
 ###################################################
 - platform: mqtt
-  state_topic: 'ems-esp/heartbeat'
+  state_topic: 'home/ems-esp/heartbeat'
   name: 'ems_esp_wifi'
   unit_of_measurement: '%'
   value_template: '{{ value_json.rssid }}'
   qos: 1
-  availability_topic: 'ems-esp/status'
+  availability_topic: 'home/ems-esp/status'
   payload_available: "online"
   payload_not_available: "offline"
 
 - platform: mqtt
-  state_topic: 'ems-esp/heartbeat'
+  state_topic: 'home/ems-esp/heartbeat'
   name: 'ems_esp_load'
   unit_of_measurement: '%'
   value_template: '{{ value_json.load }}'
   qos: 1
-  availability_topic: 'ems-esp/status'
+  availability_topic: 'home/ems-esp/status'
   payload_available: "online"
   payload_not_available: "offline"
 
 - platform: mqtt
-  state_topic: 'ems-esp/heartbeat'
+  state_topic: 'home/ems-esp/heartbeat'
   name: 'ems_esp_freemem'
   unit_of_measurement: '%'
   value_template: '{{ value_json.freemem }}'
   qos: 1
-  availability_topic: 'ems-esp/status'
+  availability_topic: 'home/ems-esp/status'
   payload_available: "online"
   payload_not_available: "offline"
 
 - platform: mqtt
-  state_topic: 'ems-esp/heartbeat'
+  state_topic: 'home/ems-esp/heartbeat'
   name: 'ems_esp_uptime'
   unit_of_measurement: 's'
   value_template: '{{ value_json.uptime }}'
   qos: 1
-  availability_topic: 'ems-esp/status'
+  availability_topic: 'home/ems-esp/status'
   payload_available: "online"
   payload_not_available: "offline"
 
 - platform: mqtt
-  state_topic: 'ems-esp/heartbeat'
+  state_topic: 'home/ems-esp/heartbeat'
   name: 'ems_esp_version'
   value_template: '{{ value_json.version }}'
   qos: 1
-  availability_topic: 'ems-esp/status'
+  availability_topic: 'home/ems-esp/status'
   payload_available: "online"
   payload_not_available: "offline"
 
 - platform: mqtt
-  state_topic: 'ems-esp/heartbeat'
+  state_topic: 'home/ems-esp/heartbeat'
   name: 'ems_esp_mqtt_disconnects'
   value_template: '{{ value_json.MQTTdisconnects }}'
   qos: 1
-  availability_topic: 'ems-esp/status'
+  availability_topic: 'home/ems-esp/status'
   payload_available: "online"
   payload_not_available: "offline"
 ```
