@@ -141,3 +141,43 @@ sensor.ems_esp_mqtt_disconnects:
   icon: mdi:chart-line
   friendly_name: 'MQTT disconnects'
 ```
+
+### Activating one-time hot water charging DHW once (OneTimeWater) 
+
+switch.yaml
+```yaml
+      one_time_water:
+        friendly_name: OneTimeWater
+        value_template: "{{ is_state('sensor.one_time_water', 'on') }}"
+        turn_on:
+          service: script.turn_on
+          entity_id: script.one_time_water_on
+        turn_off:
+          service: script.turn_on
+          entity_id: script.one_time_water_off
+```
+
+scripts.yaml
+```yaml
+  one_time_water_on:
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: 'home/ems-esp/boiler_cmd_wwonetime'
+          payload: '1'
+          
+  one_time_water_off:
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: 'home/ems-esp/boiler_cmd_wwonetime'
+          payload: '0'
+```
+
+sensors.yaml
+```yaml
+  - platform: mqtt
+    state_topic: 'home/ems-esp/boiler_data'
+    name: 'one_time_water'
+    value_template: '{{ value_json.wWOnetime }}'
+```
