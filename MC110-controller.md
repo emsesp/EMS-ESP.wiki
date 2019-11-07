@@ -1,4 +1,4 @@
-The various types from newer EMS+ controllers like the MC110 found in GB125's.
+The various types from newer EMS+ controllers like the MC110 found in GB122/125's.
 
 Byte 1 is the 1st byte of the data block (which is the 5th byte of the telegram for EMS 1.0 for example).
 
@@ -26,9 +26,9 @@ Sent every 10 minutes
 
 ```
 1 = 0x08
-2 = Model ID, 0x85 for MC110/GB125
-3 = blocking error: always 0x0a (fault class, see service manual)
-4 = blocking error: so far always 0x11 (possibly 0x10 = interlocking error, 0x11 = blocking error, 0x12 = system error, 0x13 = reset system error)
+2 = Model ID, 0x85 for MC110/GB125, 0xEA for GB122
+3 = blocking error: always 0x0A (fault class, see service manual)
+4 = blocking error: 0x00 or 0x10 = interlocking error, 0x11 = blocking error, 0x12 = system error, 0x13 = reset system error
 5 = ASCII | Fault code 0. character (possibly 0x0a = space)
 6 = ASCII | Fault code (operation code) 1st character
 7 = ASCII | Fault code (operation code) 2nd character
@@ -64,7 +64,7 @@ Sent every 3 seconds
 11 = Burner capacity-actual as %
 12 = bit 0 = flame yes/no, bit 1 = day yes/no, bit 2 = WW prep yes/no
 20 - 21 = flame current * 10 in uA
-24 - 25 = same as 8-9
+24 - 25 = same as bytes 8-9
 ```
 
 From @bobzomer:
@@ -108,7 +108,7 @@ Sent every 60 seconds
 Sent every 10 seconds
 
 ```
-1 = DHW setpoint (with setpoint = "off": 0x0a = 10 ° C)
+1 = DHW setpoint (with setpoint = "off": 0x0A = 10 ° C)
 2 - 3 = hot water actual value * 10
 4 - 5 = hot water actual value * 10
 10 = setpoint thermal disinfection
