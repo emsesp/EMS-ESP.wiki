@@ -53,7 +53,7 @@ A pre-baked firmware for the Wemos D1 mini is available in the GitHub [releases]
 
 - Install ESPTool by running `pip install esptool`. You'll need [Python](https://www.python.org/downloads/) installed.
 - Download the firmware from `https://github.com/proddy/EMS-ESP/releases/latest`. You can use `wget` for this.
-- `esptool -p COM3 write_flash 0x00000 *.bin` (use COM* for windows, /dev/tty* for Linux/OSX)
+- `esptool -p COM5 write_flash 0x00000 *.bin` (use COM* for windows, /dev/tty* for Linux/OSX)
 
 The ESP8266 will start in Access Point (AP) mode which you can connect using a WiFi enabled laptop/tablet/phone to the SSID **ems-esp** and then open the URL http://ems-esp or http://192.168.4.1 to set the wifi and mqtt settings. The default web password is **admin**. 
 
