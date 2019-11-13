@@ -58,27 +58,14 @@ Sent every 3 seconds
 3 =  operation code 1st character
 4 = operation code 2nd character
 5 - 6 = status code, as numerical value
-7 = boiler set temp in C
+7 = boiler set temp/heater temp in C
 8 - 9 = actual boiler temp * 10
 10 = 0x64 (= 100%) in heating mode, 0x00 in DHW preparation, as %
-11 = Burner capacity-actual as %
+11 = Burner capacity/power actual as %
 12 = bit 0 = flame yes/no, bit 1 = day yes/no, bit 2 = WW prep yes/no
 20 - 21 = flame current * 10 in uA
 24 - 25 = same as bytes 8-9
 ```
-
-From @bobzomer:
-
-When offset (byte 4) is 0 (ex. `08 00 E4 00 10 20 30 59 00 CC 1E 01 02 64 00 02 00 00 00 00 00 80 00 00 00 FF 00 01 02 80 00`)
-* Status code in byte 9 (CC = 204)
-* Target heater temperature in byte 10 (1E = 30°C)
-* Real heater temperature in 0.1°C in bytes 11-12 and 27-28 (0102 = 25.8°C)
-* Minimum burner power in byte 13 (64 = 100%)
-* Real burner power in byte 14 (here 0 = 0%, when burner is active 64 = 100%)
-* Flame current in 0.1 µA in bytes 23-24 (here 0000 = 0µA, when burner is active 020F = 52.7µA)
-
-When offset (byte 4) is 1B (ex. `08 00 E4 1B 01 00 80 00 00 F8 80 00`)
-* Smoke temperature in 0.1°C in bytes 8-9 (00F8 = 24.8°C)
 
 ## 0xE5: UBAMonitorSlow
 
@@ -91,7 +78,7 @@ Sent every 60 seconds
  bit 2 = blower on
  bit 3 = ignition on
  bit 4 = oil preheater on
- bit 5 = boiler cicruit pump on
+ bit 5 = boiler circuit pump on
  bit 6 = 3-way valve on WW
  bit 7 = circulating pump on
 9 = bit 0 = fire control started
