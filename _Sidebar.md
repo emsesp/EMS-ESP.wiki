@@ -16,6 +16,7 @@
 * [Deciphering EMS+](Deciphering-EMS-Plus)
 * [EMS+ RC3x0/RC1010 Thermostats](RC3xx-Thermostats)
 * [EMS+ SM100 Solar Module](SM100)
+* [Understanding Thermostat modes on RC35 and RC300](Thermostat-Modes-RC35-vs-RC300)
 * [MC110 Controller](MC110-controller)
 
 ### The EMS bus circuit
