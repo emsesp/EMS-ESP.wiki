@@ -6,7 +6,7 @@ Bit 0 is the first byte (so value & 0x01)
 
 This information was compiled with most if it coming from https://github.com/Th3M3/buderus_ems-wiki. Kudos to @Th3M3 for collecting this.
 
-## 0xD1: UBAOutdoorTempMessage
+## 0xD1: UBAOutdoorTemp
 
 Sent every minute. The first 2 bytes is a short value * 10
 
