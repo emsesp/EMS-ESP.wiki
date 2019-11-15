@@ -60,7 +60,7 @@ Thermostat -> me, type 0x01A5, telegram: 10 0B FF 00 01 A5 00 D3 21 22 00 00 22 
 | 6 | current setpoint temperature | 1 byte, *2 | temperature for current mode |
 | 7 | next setpoint temperature | 1 byte, *2 | note, only when in auto mode |
 | 8 | remaining time until next temp change | 2 bytes | remaining time in minutes.|
-| 10 | mode and eco/comfort bits info | 1 byte| bit 1 : mode auto-1, manual-0, bit 2 : day-1,night-0 |
+| 10 | mode and eco/comfort bits info | 1 byte| bit 1 : 0=manual 1=mode auto, bit 2 : 0=night 1=comfort2 |
 | 11 | Current temperature mode | 1 byte  | eco : 1, comfort1 : 2, comfort2 : 3, comfort3 : 4 |
 | 12 | Next temperature mode | 1 byte | eco : 1, comfort1 : 2, comfort2 : 3, comfort3 : 4 |
 | 13 + 14 | remaining time to next setpoint | 2 bytes | time in minutes.|
