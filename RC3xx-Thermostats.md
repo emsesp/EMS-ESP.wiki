@@ -7,7 +7,7 @@ Take an example telegram:
    data block --> 00 01 02 03 04 06 07 08 09 0A...
                   ^
                   | 
-             start of data
+             start of data (n=0)
 
 OO = offset, 1 byte
 TTTTT = type, 2 bytes
