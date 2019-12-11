@@ -6,7 +6,8 @@ EMS devices are being constantly added to the database (see file `ems_devices.h`
 
 * Buderus RC10, RC20, RC20F, RC30, R35, RC300, RC310, RC3000
 * Buderus Logamatic TC100 (read-only)
-* Nefit Moduline 100, 300, 400, 1010, 3000
+* Nefit Moduline 100, 300, 400
+* Nefit Moduline 1010, 3000 (read-only)
 * Nefit Moduline Easy (read-only)
 * Bosch CW100, Easy Control/CT200  (read-only)
 * Junkers FR10, FR50, FR100, FR110, FW100, FW120
