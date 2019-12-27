@@ -1,4 +1,4 @@
-1. Either build the circuit using the designs here or purchase a ready built board (e.g. from bbqkees)
+1. Either build the circuit using the designs here or purchase a ready built board (e.g. from [bbqkees](https://bbqkees-electronics.nl/))
 2. Grab any ESP8266 dev board. The latest bbqkees boards have a Wemos D1 pre-mounted with a copy of this firmware.
 3. Optionally add external Dallas temperature sensors (to D1) and an external LED (to D5).
 4. Decide whether to compile and upload the code yourself using PlatformIO or just upload the pre-baked firmware using the esptool. If you want to build yourself now is the time to customize your settings in `my_custom.h`. Upload the firmware via USB.
