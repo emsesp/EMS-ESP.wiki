@@ -25,15 +25,42 @@ If you seeing fatal errors in the npm install and came from an earlier build the
 3. Update the global npm by `sudo npm ci -g npm`
 4. Reinstall the local `node_modules` by `npm ci`
 
-### On Ubuntu using Command Line Interface:
+### On Ubuntu using Command Line Interface, for first time:
 
-- Install python: `% sudo apt install python-pip`
-- Install PlatformIO (see  https://docs.platformio.org/en/latest/installation.html): `% python -c "$(curl -fsSL https://raw.githubusercontent.com/platformio/platformio/develop/scripts/get-platformio.py)"`
+- Install python:
+```sh
+sudo apt install python-pip
+```
+- Install PlatformIO (see  https://docs.platformio.org/en/latest/installation.html):
+```sh
+python -c "$(curl -fsSL https://raw.githubusercontent.com/platformio/platformio/develop/scripts/get-platformio.py)"
+```
 - Edit `~/.profile` and add: `export PATH=$PATH:~/.platformio/penv/bin` to the end, then `exit`, and start a new shell
-- Grab the EMS-ESP code: `git clone https://github.com/proddy/EMS-ESP.git`
+- Update platformio and its libraries
+```sh
+platformio platform update
+platformio lib update
+```
+- Grab the EMS-ESP source code:
+```sh
+git clone https://github.com/proddy/EMS-ESP.git
+```
+ (use `git clone --branch=dev https://github.com/proddy/EMS-ESP.git` for dev builds)
 - Install NodeJS. See instructions [here](https://tecadmin.net/install-latest-nodejs-npm-on-ubuntu/).
-- Build the firmware: `pio run`
-- Upload to firmware: `pio run -t upload`
+- Install the EMS-ESP's web builder components
+```sh
+cd EMS-ESP/tools/webfilesbuilder
+npm ci
+cd ../..
+```
+- Build the firmware image:
+```sh
+pio run
+```
+- Upload to firmware image. This uses OTA as default. Change `platformio.ini` if using USB
+```sh
+pio run -t upload
+```
 
 ### Modifying the web front end
 
