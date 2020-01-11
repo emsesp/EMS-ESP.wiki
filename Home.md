@@ -1,6 +1,6 @@
 # EMS-ESP
 
-### The wiki has been moved to [https://proddy.github.io/EMS-ESP](https://proddy.github.io/EMS-ESP)
+### The wiki has been moved to [https://emsesp.github.io/docs/](https://emsesp.github.io/docs/P)
 
 <br>
 
